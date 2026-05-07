@@ -31,8 +31,7 @@ COPY --from=maven:3.9.6-eclipse-temurin-11 /usr/share/maven/ref/settings-docker.
 RUN ln -s ${MAVEN_HOME}/bin/mvn /usr/bin/mvn
 
 # Clone the examples repository
-#RUN git clone https://github.com/MobilityDB/JMEOS-examples /usr/local/jmeos-examples
-RUN git clone https://github.com/JashanReel/JMEOS-Examples /usr/local/jmeos-examples
+RUN git clone https://github.com/MobilityDB/JMEOS-examples /usr/local/jmeos-examples
 
 # Copy libmeos.so so JarLibraryLoader can find it
 RUN mkdir -p /usr/local/jmeos-examples/src && \
