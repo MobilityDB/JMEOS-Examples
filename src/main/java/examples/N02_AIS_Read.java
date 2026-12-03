@@ -9,7 +9,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * A simple program that reads AIS data from a CSV file and outputs
@@ -64,7 +64,7 @@ public class N02_AIS_Read {
 
                 try {
                     AISRecord rec = new AISRecord();
-                    rec.T = pg_timestamptz_in(fields[0].trim(), -1);
+                    rec.T = timestamptz_in(fields[0].trim(), -1);
                     rec.MMSI = Long.parseLong(fields[1].trim());
                     rec.Latitude = Double.parseDouble(fields[2].trim());
                     rec.Longitude = Double.parseDouble(fields[3].trim());
@@ -83,7 +83,7 @@ public class N02_AIS_Read {
 
                         // Create temporal float instant for SOG
                         Pointer inst2Ptr = tfloatinst_make(rec.SOG, rec.T);
-                        String inst2Out = tfloat_out(inst2Ptr, 2);
+                        String inst2Out = temporal_out(inst2Ptr, 2);
 
                         System.out.printf("MMSI: %d, Location: %s SOG : %s%n",
                                 rec.MMSI, inst1Out, inst2Out);

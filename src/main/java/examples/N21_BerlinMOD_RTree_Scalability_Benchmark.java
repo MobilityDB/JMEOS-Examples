@@ -3,7 +3,7 @@ package examples;
 import jnr.ffi.Memory;
 import jnr.ffi.Pointer;
 import jnr.ffi.Runtime;
-import types.enums.RTreeSearchOp;
+import functions.IndexSearchOp;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * RTree vs Brute Force Scalability Benchmark
@@ -357,24 +357,19 @@ public class N21_BerlinMOD_RTree_Scalability_Benchmark {
         for (int j = 0; j < N; j++)
             rtree_insert(synTree, synBoxes.get(j), j);
 
-        // countPtr is a native int-sized slot that rtree_search writes its
-        // result count into.  We reset it to 0 before each search call.
-        Runtime rt      = Runtime.getSystemRuntime();
-        Pointer countPtr = Memory.allocate(rt, Integer.BYTES);
+        // rtree_search collects the ids it finds into an index result array,
+        // reset by each search, and returns their number.
+        Pointer result = index_result_create();
 
         // ── Strategy 3: RTree - STBox only ───────────────────────────────────
         // rtree_search traverses the index in O(log N) and returns only the
         // IDs of boxes that overlap the query.
         t0 = System.currentTimeMillis();
         for (VehiclePos pos : positions) {
-            countPtr.putInt(0, 0); // reset before each call
-            Pointer idsPtr = rtree_search(synTree, RTreeSearchOp.RTREE_OVERLAPS.getValue(), pos.bbox, countPtr);
-            int cnt = countPtr.getInt(0);
-            if (idsPtr != null && cnt > 0) {
-                int[] ids = new int[cnt];
-                idsPtr.get(0, ids, 0, cnt);
-                // ids[] now holds the j-indices of overlapping boxes
-            }
+            int cnt = rtree_search(synTree, IndexSearchOp.INDEX_OVERLAPS.getValue(), pos.bbox, result);
+            // the cnt ids of the result are the j-indices of overlapping boxes
+            for (int i = 0; i < cnt; i++)
+                index_result_id(result, i);
         }
         long msRtreeStbox = System.currentTimeMillis() - t0;
 
@@ -382,16 +377,14 @@ public class N21_BerlinMOD_RTree_Scalability_Benchmark {
         // Same RTree first pass, but also run geom_intersects2d on each candidate.
         t0 = System.currentTimeMillis();
         for (VehiclePos pos : positions) {
-            countPtr.putInt(0, 0);
-            Pointer idsPtr = rtree_search(synTree, RTreeSearchOp.RTREE_OVERLAPS.getValue(), pos.bbox, countPtr);
-            int cnt = countPtr.getInt(0);
-            if (idsPtr != null && cnt > 0) {
-                int[] ids = new int[cnt];
-                idsPtr.get(0, ids, 0, cnt);
-                for (int id : ids) {
-                    // srcIdx[id] = which real commune polygon to test against
-                    geom_intersects2d(pos.geom, communes.get(srcIdx[id]).geom);
-                }
+            int cnt = rtree_search(synTree, IndexSearchOp.INDEX_OVERLAPS.getValue(), pos.bbox, result);
+            for (int i = 0; i < cnt; i++) {
+                Pointer idPtr = index_result_id(result, i);
+                if (idPtr == null)
+                    continue;
+                int id = (int) idPtr.getLong(0);
+                // srcIdx[id] = which real commune polygon to test against
+                geom_intersects2d(pos.geom, communes.get(srcIdx[id]).geom);
             }
         }
         long msRtreeExact = System.currentTimeMillis() - t0;

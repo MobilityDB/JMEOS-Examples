@@ -9,7 +9,7 @@ import jnr.ffi.Runtime;
 import java.io.*;
 import java.time.OffsetDateTime;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * A simple program that reads synthetic trip data from the MobilityDB-BerlinMOD generator
@@ -64,8 +64,8 @@ public class N09_BerlinMOD_Aggregate {
             Pointer state = null;   // SkipList for tcount aggregation
 
             // Time granularity: 1 hour
-            Pointer interval = pg_interval_in("1 hour", -1);
-            OffsetDateTime origin = pg_timestamptz_in("2020-06-01", -1);
+            Pointer interval = interval_in("1 hour", -1);
+            OffsetDateTime origin = timestamptz_in("2020-06-01", -1);
 
             System.out.println("Processing trips...");
 
@@ -83,7 +83,7 @@ public class N09_BerlinMOD_Aggregate {
                     TripRecord rec = new TripRecord();
                     rec.tripId = Integer.parseInt(fields[0].trim());
                     rec.vehId = Integer.parseInt(fields[1].trim());
-                    rec.day = pg_date_in(fields[2].trim());
+                    rec.day = date_in(fields[2].trim());
                     rec.seq = Integer.parseInt(fields[3].trim());
 
                     // Parse HexWKB trip
@@ -149,7 +149,7 @@ public class N09_BerlinMOD_Aggregate {
                     // Print each sequence
                     for (int i = 0; i < seqCount; i++) {
                         Pointer seqPtr = tcountSeqs.getPointer(i * Long.BYTES);
-                        String seqStr = tint_out(seqPtr);
+                        String seqStr = temporal_out(seqPtr, 0);
                         System.out.println(seqStr);
                     }
                 }

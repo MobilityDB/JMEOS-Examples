@@ -8,7 +8,7 @@ import java.io.*;
 import java.time.OffsetDateTime;
 import java.util.*;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * A simple program that reads from a CSV file synthetic trip data generated
@@ -83,7 +83,7 @@ public class N05_BerlinMOD_Disassemble {
                     TripRecord rec = new TripRecord();
                     rec.tripId = Integer.parseInt(fields[0].trim());
                     rec.vehId = Integer.parseInt(fields[1].trim());
-                    rec.day = pg_date_in(fields[2].trim());
+                    rec.day = date_in(fields[2].trim());
                     rec.seq = Integer.parseInt(fields[3].trim());
 
                     // Parse HexWKB - keep pointer directly
@@ -144,14 +144,14 @@ public class N05_BerlinMOD_Disassemble {
                         instRec.seq = trip.seq;
 
                         // Get instant as string: "SRID=3857;POINT(x y)@timestamp"
-                        String instStr = tspatial_out(instPtr, 6);
+                        String instStr = temporal_out(instPtr, 6);
 
                         // Split by @ to separate geometry from timestamp
                         int atIndex = instStr.lastIndexOf('@');
                         if (atIndex > 0) {
                             instRec.geom = instStr.substring(0, atIndex);
                             String tsStr = instStr.substring(atIndex + 1);
-                            instRec.timestamp = pg_timestamptz_in(tsStr, -1);
+                            instRec.timestamp = timestamptz_in(tsStr, -1);
                         } else {
                             System.out.println("Invalid instant format: " + instStr);
                             continue;
@@ -188,8 +188,8 @@ public class N05_BerlinMOD_Disassemble {
 
             // Write all instants
             for (InstantRecord inst : allInstants) {
-                String dateStr = pg_date_out(inst.day);
-                String timeStr = pg_timestamptz_out(inst.timestamp);
+                String dateStr = date_out(inst.day);
+                String timeStr = timestamptz_out(inst.timestamp);
 
                 writer.write(String.format("%d,%d,%s,%d,%s,%s%n",
                         inst.tripId, inst.vehId, dateStr, inst.seq,

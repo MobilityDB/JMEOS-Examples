@@ -14,7 +14,7 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * A program that reads AIS data from a CSV file containing one full day of
@@ -202,7 +202,7 @@ public class N10_AIS_Assemble_Full {
                         Pointer tripSeq = tsequence_make(array, trip.tripInstants.size(),
                                 true, true, TInterpolation.LINEAR.getValue(), true);
 
-                        double distance = tpoint_length(tripSeq);
+                        double distance = tpoint_length(tripSeq, true);
                         System.out.printf(" %15.6f |", distance);
                     } catch (Exception e) {
                         System.out.print("        ---      |");

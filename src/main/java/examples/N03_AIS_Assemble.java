@@ -11,7 +11,7 @@ import java.io.*;
 import java.time.OffsetDateTime;
 import java.util.*;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * A simple program that reads AIS data from a CSV file, constructs
@@ -99,7 +99,7 @@ public class N03_AIS_Assemble {
 
                 try {
                     AISRecord rec = new AISRecord();
-                    rec.T = pg_timestamptz_in(fields[0].trim(), -1);
+                    rec.T = timestamptz_in(fields[0].trim(), -1);
                     rec.MMSI = Long.parseLong(fields[1].trim());
                     rec.Latitude = Double.parseDouble(fields[2].trim());
                     rec.Longitude = Double.parseDouble(fields[3].trim());
@@ -183,7 +183,7 @@ public class N03_AIS_Assemble {
             System.out.printf("MMSI: %d, Number of input instants: %d%n",
                     trip.MMSI, trip.numInstants);
             System.out.printf("  Trip -> Number of instants: %d, Distance travelled %f%n",
-                    temporal_num_instants(trip.trip), tpoint_length(trip.trip));
+                    temporal_num_instants(trip.trip), tpoint_length(trip.trip, true));
             System.out.printf("  SOG -> Number of instants: %d, Time-weighted average %f%n",
                     temporal_num_instants(trip.sog), tnumber_twavg(trip.sog));
         }
@@ -198,8 +198,8 @@ public class N03_AIS_Assemble {
             // Loop for each trip
             for (TripRecord trip : trips.values()) {
                 // Write line in the CSV file
-                String tripStr = tspatial_out(trip.trip, 6);
-                String sogStr = tfloat_out(trip.sog, 6);
+                String tripStr = temporal_out(trip.trip, 6);
+                String sogStr = temporal_out(trip.sog, 6);
                 writer.write(String.format("%d,%s,%s%n", trip.MMSI, tripStr, sogStr));
             }
 

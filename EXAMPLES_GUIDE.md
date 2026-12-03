@@ -135,7 +135,7 @@ MMSI: 228041600, Location: SRID=4326;Point(-3.56 39.85
 ```
 
 **Key Functions**:
-- `pg_timestamptz_in()` - Parse timestamp
+- `timestamptz_in()` - Parse timestamp
 - `geogpoint_make2d()` - Create geographic point
 - `tpointinst_make()` - Create temporal point instant
 - `tfloatinst_make()` - Create temporal float (for SOG)
@@ -193,7 +193,7 @@ mvn exec:java -Dexec.mainClass="examples.N03_BerlinMOD_Assemble"
 - Includes trip metadata (vehicle ID, day, sequence)
 
 **Key Functions**:
-- `pg_date_in()` / `pg_date_out()` - Date handling
+- `date_in()` / `date_out()` - Date handling
 - `geom_in()` - Parse geometry (planar coordinates)
 - `temporal_as_hexwkb()` - Export as HexWKB
 
@@ -294,7 +294,7 @@ Record → Append to expandable sequence → When full (1000 instants)
 **Key Functions**:
 - `temporal_append_tinstant()` - Build sequence incrementally
 - `restartSequence()` - Keep last 2 instants for continuity
-- `tspatial_out()` - Convert sequence to WKT string
+- `temporal_out()` - Convert sequence to WKT string
 
 **Output Format**:
 ```csv
@@ -331,7 +331,7 @@ mvn exec:java -Dexec.mainClass="examples.N05_BerlinMOD_Disassemble"
 - `temporal_from_hexwkb()` - Parse HexWKB
 - `temporal_num_instants()` - Count instants
 - `temporal_instant_n()` - Get Nth instant (1-indexed!)
-- `tspatial_out()` - Convert to WKT string
+- `temporal_out()` - Convert to WKT string
 
 **Use case**: Converting from trajectory format to observation format
 
@@ -367,7 +367,7 @@ Veh | Distance |  1    2    3  ... | Inside | Outside
 
 **Key Functions**:
 - `tgeo_at_geom()` - Extract part INSIDE geometry
-- `tpoint_minus_geom()` - Extract part OUTSIDE geometry
+- `tgeo_minus_geom()` - Extract part OUTSIDE geometry
 - `tpoint_length()` - Calculate length
 - `geom_in()` - Parse WKT geometry
 
@@ -453,7 +453,7 @@ Vehicle: 1, Date: 2020-06-01, Seq: 1
 ```
 
 **Key Function**:
-- `temporal_simplify_dp(trip, epsilon, synchronize)`
+- `temporal_douglas_peucker_simplify(trip, epsilon, synchronize)`
     - `synchronize=false` &#8594; DP
     - `synchronize=true` &#8594; SED
 
@@ -728,7 +728,9 @@ Rule of thumb: Use R-Trees for large-scale spatial datasets (like the 5M boxes i
 ```java
 Pointer rtree = rtree_create_stbox();
 rtree_insert(rtree, box, id);
-Pointer ids = rtree_search(rtree, query, countPtr);
+Pointer result = index_result_create();
+int count = rtree_search(rtree, IndexSearchOp.INDEX_OVERLAPS.getValue(), query, result);
+Pointer id = index_result_id(result, i);   // the i-th id, read with id.getLong(0)
 ```
 
 **Use cases**:
@@ -783,7 +785,7 @@ mvn exec:java -Dexec.mainClass="examples.N16_Clustering_KMeans"
 
 **Key Functions**:
 ```java
-Pointer geo_cluster_kmeans(geometries, count, k)
+Pointer geo_cluster_kmeans(geometries, count, k, nclustersPtr)
 ```
 
 **Use cases**:
@@ -1050,10 +1052,10 @@ Pointer inst = temporal_instant_n(seq, index);
 ### Parsing
 ```java
 // Timestamp
-OffsetDateTime t = pg_timestamptz_in("2020-06-01 08:30:00+00", -1);
+OffsetDateTime t = timestamptz_in("2020-06-01 08:30:00+00", -1);
 
 // Date
-int d = pg_date_in("2020-06-01");
+int d = date_in("2020-06-01");
 
 // Geometry
 Pointer geom = geom_in("SRID=3857;POINT(500000 6600000)", -1);
@@ -1063,7 +1065,7 @@ Pointer geom = geom_in("SRID=3857;POINT(500000 6600000)", -1);
 ### Metrics
 ```java
 // Length (meters)
-double length = tpoint_length(trip);
+double length = tpoint_length(trip, true);
 
 // Speed
 Pointer speed = tpoint_speed(trip);
@@ -1081,7 +1083,7 @@ int count = temporal_num_instants(trip);
 Pointer inside = tgeo_at_geom(trip, geometry);
 
 // Clip outside geometry
-Pointer outside = tpoint_minus_geom(trip, geometry, zspan);
+Pointer outside = tgeo_minus_geom(trip, geometry);
 
 // Distance between trajectories
 double dist = tpoint_distance(trip1, trip2);

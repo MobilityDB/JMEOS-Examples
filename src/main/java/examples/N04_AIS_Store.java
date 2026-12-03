@@ -7,7 +7,7 @@ import java.io.*;
 import java.sql.*;
 import java.time.OffsetDateTime;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * A simple program that reads AIS data from a CSV file, converts them
@@ -160,7 +160,7 @@ public class N04_AIS_Store {
 
                 try {
                     AISRecord rec = new AISRecord();
-                    rec.T = pg_timestamptz_in(fields[0].trim(), -1);
+                    rec.T = timestamptz_in(fields[0].trim(), -1);
                     rec.MMSI = Long.parseLong(fields[1].trim());
                     rec.Latitude = Double.parseDouble(fields[2].trim());
                     rec.Longitude = Double.parseDouble(fields[3].trim());
@@ -178,7 +178,7 @@ public class N04_AIS_Store {
                         insertBuffer.append("INSERT INTO public.AISInstants(MMSI, location, SOG) VALUES ");
                     }
 
-                    String tOut = pg_timestamptz_out(rec.T);
+                    String tOut = timestamptz_out(rec.T);
                     insertBuffer.append(String.format("(%d, 'SRID=4326;Point(%f %f)@%s', '%f@%s'),",
                             rec.MMSI, rec.Longitude, rec.Latitude, tOut, rec.SOG, tOut));
 

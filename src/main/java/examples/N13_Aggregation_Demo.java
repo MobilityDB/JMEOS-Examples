@@ -4,7 +4,7 @@ import jnr.ffi.Pointer;
 
 import java.io.*;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * Demonstrates MEOS aggregate functions using the transfn/finalfn pattern.
@@ -64,7 +64,7 @@ public class N13_Aggregation_Demo {
                 // Aggregate: state = span_union_transfn(state, span)
                 state = span_union_transfn(state, span);
 
-                String spanOut = intspan_out(span);
+                String spanOut = span_out(span, 0);
                 System.out.println("  Record " + (++recordCount) +
                         " - k: " + k + ", span: " + spanOut);
             }
@@ -73,7 +73,7 @@ public class N13_Aggregation_Demo {
 
             // Finalize: result = spanset_union_finalfn(state)
             Pointer result = spanset_union_finalfn(state);
-            String resultStr = intspanset_out(result);
+            String resultStr = spanset_out(result, 0);
 
             long elapsed = System.currentTimeMillis() - startTime;
 
@@ -132,7 +132,7 @@ public class N13_Aggregation_Demo {
                 // Aggregate: state[group] = spanset_union_transfn(state[group], spanset)
                 state[groupId] = spanset_union_transfn(state[groupId], spanset);
 
-                String spansetOut = floatspanset_out(spanset, 3);
+                String spansetOut = spanset_out(spanset, 3);
                 System.out.println("  Record " + (++recordCount) +
                         " - k: " + k + " → Group " + groupId +
                         ", spanset: " + spansetOut);
@@ -152,7 +152,7 @@ public class N13_Aggregation_Demo {
                 }
 
                 Pointer result = spanset_union_finalfn(state[i]);
-                String resultStr = floatspanset_out(result, 3);
+                String resultStr = spanset_out(result, 3);
 
                 System.out.println("│ Group " + i + ": " + resultStr);
             }
@@ -208,7 +208,7 @@ public class N13_Aggregation_Demo {
                 // Aggregate: state[group] = set_union_transfn(state[group], textset)
                 state[groupId] = set_union_transfn(state[groupId], textset);
 
-                String setOut = textset_out(textset);
+                String setOut = set_out(textset, 0);
                 System.out.println("  Record " + (++recordCount) +
                         " - k: " + k + " → Group " + groupId +
                         ", set: " + setOut);
@@ -231,7 +231,7 @@ public class N13_Aggregation_Demo {
 
                 // Get number of elements using MEOS function
                 int numElements = set_num_values(result);
-                String resultStr = textset_out(result);
+                String resultStr = set_out(result, 0);
 
                 System.out.println("│ Group " + i + " (" + numElements +
                         " elements): " + resultStr);

@@ -6,7 +6,7 @@ import jnr.ffi.Pointer;
 
 import java.io.*;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * A program that reads synthetic trip data from the MobilityDB-BerlinMOD generator
@@ -299,7 +299,7 @@ public class N06_BerlinMOD_Clip {
                     }
 
                     // Compute total distance (convert from meters to kilometers)
-                    double d = tpoint_length(tripRec.trip) / 1000.0;
+                    double d = tpoint_length(tripRec.trip, true) / 1000.0;
                     distance[tripRec.vehId - 1][0] += d;
                     distance[NO_VEHICLES][0] += d;
 
@@ -312,7 +312,7 @@ public class N06_BerlinMOD_Clip {
 
                         if (atGeom != null) {
                             // Compute length of trip within commune
-                            d = tpoint_length(atGeom) / 1000.0;
+                            d = tpoint_length(atGeom, true) / 1000.0;
                             distance[tripRec.vehId - 1][i + 1] += d;
                             distance[tripRec.vehId - 1][NO_COMMUNES + 1] += d;
                             distance[NO_VEHICLES][i + 1] += d;
@@ -321,10 +321,10 @@ public class N06_BerlinMOD_Clip {
                     }
 
                     // Compute distance outside Brussels region
-                    Pointer minusGeom = tpoint_minus_geom(tripRec.trip, brusselsRegion.geom, null);
+                    Pointer minusGeom = tgeo_minus_geom(tripRec.trip, brusselsRegion.geom);
 
                     if (minusGeom != null) {
-                        d = tpoint_length(minusGeom) / 1000.0;
+                        d = tpoint_length(minusGeom, true) / 1000.0;
                         distance[tripRec.vehId - 1][NO_COMMUNES + 2] += d;
                         distance[NO_VEHICLES][NO_COMMUNES + 2] += d;
                     }
