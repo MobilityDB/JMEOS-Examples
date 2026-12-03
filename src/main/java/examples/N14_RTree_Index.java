@@ -3,11 +3,11 @@ package examples;
 import jnr.ffi.Pointer;
 import jnr.ffi.Memory;
 import jnr.ffi.Runtime;
-import types.enums.RTreeSearchOp;
+import functions.IndexSearchOp;
 
 import java.util.Random;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * Demonstrates RTree spatial indexing for efficient bounding box searches.
@@ -89,30 +89,20 @@ public class N14_RTree_Index {
 
         long startTime = System.currentTimeMillis();
 
-        // Create Pointer for count (output parameter)
-        // rtree_search needs a Pointer to write the count into
-        Runtime runtime = Runtime.getSystemRuntime();
-        Pointer countPtr = Memory.allocate(runtime, Integer.BYTES);
-        countPtr.putInt(0, 0);  // Initialize to 0
-
-        // Search using RTree index
-        // rtree_search will write the number of results into countPtr
-        Pointer idsPtr = rtree_search(rtree, RTreeSearchOp.RTREE_OVERLAPS.getValue(), queryBox, countPtr);
-
-        // Read the count value written by rtree_search
-        int count = countPtr.getInt(0);
+        // rtree_search collects the ids it finds into an index result array
+        // and returns their number
+        Pointer result = index_result_create();
+        int count = rtree_search(rtree, IndexSearchOp.INDEX_OVERLAPS.getValue(), queryBox, result);
 
         long elapsed = System.currentTimeMillis() - startTime;
 
         // Mark results
-        if (idsPtr != null && count > 0) {
-            int[] ids = new int[count];
-            idsPtr.get(0, ids, 0, count);
-
-            for (int id : ids) {
-                indexResult[id] = true;
-            }
+        for (int i = 0; i < count; i++) {
+            Pointer id = index_result_id(result, i);
+            if (id != null)
+                indexResult[(int) id.getLong(0)] = true;
         }
+        meos_array_destroy(result);
 
         System.out.println("┌─ RTREE INDEX RESULTS ────────────────────");
         System.out.println("│ Boxes found: " + count);

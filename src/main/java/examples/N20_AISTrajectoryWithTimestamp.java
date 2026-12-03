@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import utils.ConversionUtils;
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 public class N20_AISTrajectoryWithTimestamp {
 

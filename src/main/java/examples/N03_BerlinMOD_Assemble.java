@@ -11,7 +11,7 @@ import java.io.*;
 import java.time.OffsetDateTime;
 import java.util.*;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * A simple program that reads from a CSV file synthetic trip data in
@@ -123,13 +123,13 @@ public class N03_BerlinMOD_Assemble {
                     }
 
                     // Transform the string representing the date into a date value
-                    int day = pg_date_in(dayStr);
+                    int day = date_in(dayStr);
 
                     // Transform the string representing the point into a geometry
                     Pointer point = geom_in(pointStr, -1);
 
                     // Transform the string representing the timestamp into a timestamp value
-                    OffsetDateTime t = pg_timestamptz_in(timestampStr, -1);
+                    OffsetDateTime t = timestamptz_in(timestampStr, -1);
 
                     // Create the instant
                     Pointer inst = tpointinst_make(point, t);
@@ -197,10 +197,10 @@ public class N03_BerlinMOD_Assemble {
                         true, true, TInterpolation.LINEAR.getValue(), true);
 
                 System.out.printf("TripId: %d, Number of input instants: %d, Distance travelled %f%n",
-                        trip.tripId, trip.numInstants, tpoint_length(tripSeq));
+                        trip.tripId, trip.numInstants, tpoint_length(tripSeq, true));
 
                 // Write line in the CSV file
-                String dayStr = pg_date_out(trip.day);
+                String dayStr = date_out(trip.day);
                 String tripStr = temporal_as_hexwkb(tripSeq, WKB_EXTENDED);
                 writer.write(String.format("%d,%d,%s,%d,%s%n",
                         trip.tripId, trip.vehId, dayStr, trip.seq, tripStr));

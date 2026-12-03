@@ -7,7 +7,7 @@ import jnr.ffi.Runtime;
 import java.io.*;
 import java.util.*;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * Demonstrates K-means spatial clustering on populated places.
@@ -152,7 +152,8 @@ public class N16_Clustering_KMeans {
         }
 
         // Apply K-means clustering
-        Pointer clustersPtr = geo_cluster_kmeans(geometriesPtr, count, NUM_CLUSTERS);
+        Pointer nclustersPtr = Memory.allocate(Runtime.getSystemRuntime(), Integer.BYTES);
+        Pointer clustersPtr = geo_cluster_kmeans(geometriesPtr, count, NUM_CLUSTERS, nclustersPtr);
 
         long elapsed = System.currentTimeMillis() - startTime;
 

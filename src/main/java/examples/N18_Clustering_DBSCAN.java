@@ -7,7 +7,7 @@ import jnr.ffi.Runtime;
 import java.io.*;
 import java.util.*;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * A simple program that reads from a CSV file obtained from geonames

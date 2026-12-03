@@ -12,7 +12,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * A program that reads AIS data and transforms coordinates from one

@@ -12,7 +12,7 @@ import java.sql.*;
 import java.time.OffsetDateTime;
 import java.util.*;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * A simple program that reads AIS data from a CSV file, accumulates the
@@ -191,7 +191,7 @@ public class N04_AIS_Stream_DB {
 
                 try {
                     AISRecord rec = new AISRecord();
-                    rec.T = pg_timestamptz_in(fields[0].trim(), -1);
+                    rec.T = timestamptz_in(fields[0].trim(), -1);
                     rec.MMSI = Long.parseLong(fields[1].trim());
                     rec.Latitude = Double.parseDouble(fields[2].trim());
                     rec.Longitude = Double.parseDouble(fields[3].trim());
@@ -216,7 +216,7 @@ public class N04_AIS_Stream_DB {
                     // Send to database when batch size is reached
                     if (trip.trip != null && getSequenceCount(trip.trip) == NO_INSTS_BATCH) {
                         // Construct and execute query
-                        String tempOut = tspatial_out(trip.trip, 15);
+                        String tempOut = temporal_out(trip.trip, 15);
                         String query = String.format(
                                 "INSERT INTO public.AISTrips(MMSI, trip) " +
                                         "VALUES (%d, '%s') ON CONFLICT (MMSI) DO " +

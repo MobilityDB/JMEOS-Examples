@@ -7,7 +7,7 @@ import types.temporal.TInterpolation;
 
 import java.time.OffsetDateTime;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * Demonstrates creating temporal point sequences from coordinate arrays.
@@ -34,19 +34,20 @@ public class N15_TPoint_MakeCoords {
     private static final long POSTGRES_EPOCH_MICROSECONDS = 946684800000000L;
 
     /**
-     * Parse timestamp string to Unix timestamp (seconds since 1970-01-01)
+     * Parse timestamp string to a TimestampTz (microseconds since 2000-01-01)
      *
-     * tpointseq_make_coords() expects Unix timestamps in seconds
+     * tpointseq_make_coords() takes its times as TimestampTz values
      */
     private static long parseTimestamp(String timeStr) {
         // Parse string to OffsetDateTime
-        OffsetDateTime odt = pg_timestamptz_in(timeStr, -1);
+        OffsetDateTime odt = timestamptz_in(timeStr, -1);
 
         // Convert to Java Instant
         java.time.Instant instant = odt.toInstant();
 
-        // Return Unix epoch SECONDS (not microseconds, no PostgreSQL epoch adjustment)
-        return instant.getEpochSecond();
+        // Microseconds since the Unix epoch, shifted to the PostgreSQL epoch
+        long unixMicros = instant.getEpochSecond() * 1_000_000L + instant.getNano() / 1_000;
+        return unixMicros - POSTGRES_EPOCH_MICROSECONDS;
     }
 
 

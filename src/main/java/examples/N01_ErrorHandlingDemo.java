@@ -1,6 +1,7 @@
 package examples;
 
 import functions.*;
+import static functions.GeneratedFunctions.*;
 import jnr.ffi.Pointer;
 import types.basic.tfloat.TFloatInst;
 import types.basic.tpoint.tgeom.TGeomPointInst;
@@ -41,9 +42,9 @@ public class N01_ErrorHandlingDemo {
     private static final String RESET  = "\u001B[0m";
 
     public static void main(String[] args) {
-        functions.meos_initialize();
-        functions.meos_initialize_timezone("UTC");
-        functions.meos_initialize_error_handler(ERROR_HANDLER);
+        meos_initialize();
+        meos_initialize_timezone("UTC");
+        meos_initialize_error_handler(ERROR_HANDLER);
 
         int passed = 0;
         int total  = 0;
@@ -67,7 +68,7 @@ public class N01_ErrorHandlingDemo {
                 passed, total, RESET);
         System.out.println(BOLD + "──────────────────────────────────────────────" + RESET);
 
-        functions.meos_finalize();
+        meos_finalize();
     }
 
     // =========================================================================
@@ -115,7 +116,7 @@ public class N01_ErrorHandlingDemo {
         printHeader(2, "MeosInvalidArgValueError (12): inverted span",
                 "IntSpan with lower (300) > upper (100)");
         try {
-            Pointer span = functions.intspan_make(300, 100, true, true);
+            Pointer span = intspan_make(300, 100, true, true);
             System.out.println(RED + "  ✗ No exception raised: pointer: " + span + RESET);
             return false;
         } catch (MeosInvalidArgValueError e) {
@@ -144,7 +145,7 @@ public class N01_ErrorHandlingDemo {
                 "Temporal SOG divided by a zero scaling factor (config bug)");
         try {
             TFloatInst sog = new TFloatInst("12.5@2024-06-01 08:00:00+00");
-            Pointer result = functions.div_tfloat_float(sog.getInner(), 0.0);
+            Pointer result = div_tfloat_float(sog.getInner(), 0.0);
             System.out.println(RED + "  ✗ No exception raised - pointer: " + result + RESET);
             return false;
         } catch (MeosDivisionByZeroError e) {
@@ -182,7 +183,7 @@ public class N01_ErrorHandlingDemo {
         String truncatedMfJson =
                 "{\"type\":\"MovingPoint\",\"coordinates\":[[1.0,2.0"; // cut off
         try {
-            Pointer traj = functions.tgeompoint_from_mfjson(truncatedMfJson);
+            Pointer traj = tgeompoint_from_mfjson(truncatedMfJson);
             System.out.println(RED + "  ✗ No exception raised - pointer: " + traj + RESET);
             return false;
         } catch (MeosMfJsonInputError e) {
@@ -205,7 +206,7 @@ public class N01_ErrorHandlingDemo {
                 "Bit-flipped hexWKB blob from the data warehouse");
         String corruptHexWkb = "DEADBEEFCAFE0123456789ABCDEF";
         try {
-            Pointer temp = functions.temporal_from_hexwkb(corruptHexWkb);
+            Pointer temp = temporal_from_hexwkb(corruptHexWkb);
             System.out.println(RED + "  ✗ No exception raised - pointer: " + temp + RESET);
             return false;
         } catch (MeosWkbInputError e) {

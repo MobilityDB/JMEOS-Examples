@@ -8,7 +8,7 @@ import types.basic.tpoint.tgeog.TGeogPointSeqSet;
 
 import java.sql.SQLException;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 public class N01_Hello_World_Geodetic {
 

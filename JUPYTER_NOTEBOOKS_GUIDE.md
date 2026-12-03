@@ -175,7 +175,7 @@ A kernel crash wipes everything. Use **Run > Run All Cells** to restore or re-ru
 
 **Interface functions**
 
-functions.functions relies on an internal loader (JarLibraryLoader) that extracts and maps libmeos.so from the JAR's 
+functions.GeneratedFunctions relies on an internal loader (JarLibraryLoader) that extracts and maps libmeos.so from the JAR's 
 resources - a mechanism that doesn't work correctly in a JShell/rapaio-jupyter-kernel environment because the expected 
 paths don't exist in the Docker container. By defining a custom JNR-FFI interface and calling 
 LibraryLoader.create(...).search("/workspace/src").load("meos") directly, we bypass that mechanism entirely and tell 
@@ -187,12 +187,14 @@ interface MeosAIS {
     Pointer tgeogpoint_in(String wkt);          // parse geographic point WKT
     Pointer tpointinst_make(Pointer gs, long t); // create temporal instant
     Pointer tsequence_make(...);                 // build sequence from instants
-    double  tpoint_length(Pointer seq);          // trajectory length in metres
+    double  tpoint_length(Pointer seq, boolean spheroid); // trajectory length in metres
     Pointer geo_from_text(String wkt, int srid); // exact geometry for intersection check
     boolean overlaps_stbox_stbox(Pointer a, Pointer b);
     Pointer rtree_create_stbox();
-    void    rtree_insert(Pointer rt, Pointer box, int id);
-    Pointer rtree_search(Pointer rt, Pointer box, Pointer countPtr);
+    void    rtree_insert(Pointer rt, Pointer box, long id);
+    int     rtree_search(Pointer rt, int op, Pointer box, Pointer result);
+    Pointer index_result_create();
+    boolean index_result_id(Pointer result, int n, LongLongByReference id);
     void    rtree_free(Pointer rt);
 }
 ```
@@ -260,16 +262,18 @@ interface MeosMyNotebook {
     Pointer geo_from_text(String wkt, int srid);
     Pointer geom_from_hexewkb(String hex);
     Pointer geo_to_stbox(Pointer geom);
-    double  stbox_xmin(Pointer box);
-    double  stbox_ymin(Pointer box);
-    double  stbox_xmax(Pointer box);
-    double  stbox_ymax(Pointer box);
+    boolean stbox_xmin(Pointer box, DoubleByReference result);
+    boolean stbox_ymin(Pointer box, DoubleByReference result);
+    boolean stbox_xmax(Pointer box, DoubleByReference result);
+    boolean stbox_ymax(Pointer box, DoubleByReference result);
     boolean overlaps_stbox_stbox(Pointer a, Pointer b);
     boolean geom_intersects2d(Pointer gs1, Pointer gs2);
     Pointer stbox_in(String str);
     Pointer rtree_create_stbox();
-    void    rtree_insert(Pointer rt, Pointer box, int id);
-    Pointer rtree_search(Pointer rt, Pointer box, Pointer countPtr);
+    void    rtree_insert(Pointer rt, Pointer box, long id);
+    int     rtree_search(Pointer rt, int op, Pointer box, Pointer result);
+    Pointer index_result_create();
+    boolean index_result_id(Pointer result, int n, LongLongByReference id);
     void    rtree_free(Pointer rt);
 }
 ```
@@ -330,16 +334,18 @@ interface MeosMyNotebook {
     Pointer geo_from_text(String wkt, int srid);
     Pointer geom_from_hexewkb(String hex);
     Pointer geo_to_stbox(Pointer geom);
-    double  stbox_xmin(Pointer box);
-    double  stbox_ymin(Pointer box);
-    double  stbox_xmax(Pointer box);
-    double  stbox_ymax(Pointer box);
+    boolean stbox_xmin(Pointer box, DoubleByReference result);
+    boolean stbox_ymin(Pointer box, DoubleByReference result);
+    boolean stbox_xmax(Pointer box, DoubleByReference result);
+    boolean stbox_ymax(Pointer box, DoubleByReference result);
     boolean overlaps_stbox_stbox(Pointer a, Pointer b);
     boolean geom_intersects2d(Pointer gs1, Pointer gs2);
     Pointer stbox_in(String str);
     Pointer rtree_create_stbox();
-    void    rtree_insert(Pointer rt, Pointer box, int id);
-    Pointer rtree_search(Pointer rt, Pointer box, Pointer countPtr);
+    void    rtree_insert(Pointer rt, Pointer box, long id);
+    int     rtree_search(Pointer rt, int op, Pointer box, Pointer result);
+    Pointer index_result_create();
+    boolean index_result_id(Pointer result, int n, LongLongByReference id);
     void    rtree_free(Pointer rt);
 }
 

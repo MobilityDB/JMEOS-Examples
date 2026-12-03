@@ -7,7 +7,7 @@ import jnr.ffi.Pointer;
 import java.io.*;
 import java.util.*;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * A simple program that reads synthetic trip data from the MobilityDB-BerlinMOD generator,
@@ -83,7 +83,7 @@ public class N08_BerlinMOD_Simplify {
                     TripRecord rec = new TripRecord();
                     rec.tripId = Integer.parseInt(fields[0].trim());
                     rec.vehId = Integer.parseInt(fields[1].trim());
-                    rec.day = pg_date_in(fields[2].trim());
+                    rec.day = date_in(fields[2].trim());
                     rec.seq = Integer.parseInt(fields[3].trim());
 
                     // Parse HexWKB trip
@@ -117,11 +117,11 @@ public class N08_BerlinMOD_Simplify {
 
             for (TripRecord trip : trips) {
                 // Douglas-Peucker simplification (synchronize = false)
-                Pointer tripDP = temporal_simplify_dp(trip.trip, DELTA_DISTANCE, false);
+                Pointer tripDP = temporal_douglas_peucker_simplify(trip.trip, DELTA_DISTANCE, false);
                 tripsDP.add(tripDP);
 
                 // Synchronized Euclidean Distance simplification (synchronize = true)
-                Pointer tripSED = temporal_simplify_dp(trip.trip, DELTA_DISTANCE, true);
+                Pointer tripSED = temporal_douglas_peucker_simplify(trip.trip, DELTA_DISTANCE, true);
                 tripsSED.add(tripSED);
 
                 // Get counts
@@ -130,7 +130,7 @@ public class N08_BerlinMOD_Simplify {
                 int sedCount = temporal_num_instants(tripSED);
 
                 // Format date
-                String dayStr = pg_date_out(trip.day);
+                String dayStr = date_out(trip.day);
 
                 // Print results
                 System.out.printf("Vehicle: %d, Date: %s, Seq: %d, " +

@@ -9,7 +9,7 @@ import jnr.ffi.Runtime;
 import java.io.*;
 import java.time.OffsetDateTime;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * A program that reads synthetic trip data from the MobilityDB-BerlinMOD generator,
@@ -25,6 +25,11 @@ import static functions.functions.*;
  * - Distance: Total distance traveled in the tile (spatial only)
  */
 public class N07_BerlinMOD_Tile {
+
+    // The tiling functions return C arrays of boxes: sizeof(STBox) and
+    // sizeof(TBox) in the MEOS headers are the strides between their elements
+    private static final long STBOX_SIZE = 80;
+    private static final long TBOX_SIZE = 56;
 
     /* Maximum number of bins in each dimension */
     static final int MAX_NO_BINS = 10;
@@ -83,13 +88,13 @@ public class N07_BerlinMOD_Tile {
             // Compute value-time tiles for speed
             // Speed range: [0, 35) km/h, Time range: [2020-06-01, 2020-06-05)
             Pointer speedExtent = tbox_in("TBox XT([0, 35),[2020-06-01, 2020-06-05))");
-            Pointer duration = pg_interval_in("1 day", -1);
-            OffsetDateTime torigin = pg_timestamptz_in("2020-06-01", -1);
+            Pointer duration = interval_in("1 day", -1);
+            OffsetDateTime torigin = timestamptz_in("2020-06-01", -1);
 
             // Use same runtime for second pointer allocation
             Pointer noSpeedTilesPtr = Memory.allocate(runtime, Integer.BYTES);
             Pointer speedTiles = tfloatbox_value_time_tiles(speedExtent, 10.0,
-                    duration, 0.0, torigin, noSpeedTilesPtr);
+                    duration, 0.0, torigin, true, noSpeedTilesPtr);
             int noSpeedTiles = noSpeedTilesPtr.getInt(0);
 
             System.out.printf("Created %d spatial tiles and %d speed tiles%n",
@@ -149,7 +154,7 @@ public class N07_BerlinMOD_Tile {
                     }
 
                     // Compute speed
-                    Pointer speed = tpoint_speed(trip);
+                    Pointer speed = tpoint_speed(trip, true);
 
                     // Split trip by spatial tiles
                     for (int i = 0; i < noTripTiles; i++) {
@@ -161,13 +166,13 @@ public class N07_BerlinMOD_Tile {
                             // Skip tiles - extract and wrap each tile properly
                             // Note: This is simplified - proper implementation would
                             // calculate structure size or use STBox wrapper class
-                            Pointer tilePtr = tripTiles.slice(i * 128); // Approximate STBox size
+                            Pointer tilePtr = tripTiles.slice(i * STBOX_SIZE);
 
                             Pointer split = tgeo_at_stbox(trip, tilePtr, false);
 
                             if (split != null) {
                                 tripSplits[i].count++;
-                                tripSplits[i].distance += tpoint_length(split) / 1000.0;
+                                tripSplits[i].distance += tpoint_length(split, true) / 1000.0;
 
                                 Pointer dur1 = temporal_duration(split, false);
                                 if (tripSplits[i].duration == null) {
@@ -187,7 +192,7 @@ public class N07_BerlinMOD_Tile {
                     for (int i = 0; i < noSpeedTiles; i++) {
                         try {
                             // Access tile using offset - TBox structure
-                            Pointer tilePtr = speedTiles.slice(i * 64); // Approximate TBox size
+                            Pointer tilePtr = speedTiles.slice(i * TBOX_SIZE);
 
                             Pointer split = tnumber_at_tbox(speed, tilePtr);
 
@@ -226,9 +231,9 @@ public class N07_BerlinMOD_Tile {
             for (int i = 0; i < noTripTiles; i++) {
                 if (tripSplits[i].count > 0) {
                     try {
-                        Pointer tilePtr = tripTiles.slice(i * 128);
+                        Pointer tilePtr = tripTiles.slice(i * STBOX_SIZE);
                         String stboxStr = stbox_out(tilePtr, 0);
-                        String intervalStr = pg_interval_out(tripSplits[i].duration);
+                        String intervalStr = interval_out(tripSplits[i].duration);
 
                         System.out.printf("Tile: %d, Box: %s, Count: %d, Duration: %s, Distance: %.3f%n",
                                 i, stboxStr, tripSplits[i].count, intervalStr,
@@ -248,9 +253,9 @@ public class N07_BerlinMOD_Tile {
             for (int i = 0; i < noSpeedTiles; i++) {
                 if (speedSplits[i].count > 0) {
                     try {
-                        Pointer tilePtr = speedTiles.slice(i * 64);
+                        Pointer tilePtr = speedTiles.slice(i * TBOX_SIZE);
                         String spanStr = tbox_out(tilePtr, 0);
-                        String intervalStr = pg_interval_out(speedSplits[i].duration);
+                        String intervalStr = interval_out(speedSplits[i].duration);
 
                         System.out.printf("Tile: %d, Box: %s, Count: %d, Duration: %s%n",
                                 i, spanStr, speedSplits[i].count, intervalStr);

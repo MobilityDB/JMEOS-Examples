@@ -6,7 +6,7 @@ import jnr.ffi.Runtime;
 
 import java.io.*;
 
-import static functions.functions.*;
+import static functions.GeneratedFunctions.*;
 
 /**
  * A simple program that reads from the regions.csv file obtained from
@@ -187,10 +187,10 @@ public class N17_Clustering_Regions_Intersecting {
             // Fill the array of cluster numbers
             for (int i = 0; i < no_clusters; i++) {
                 Pointer clusterGeom = clustersPtr.getPointer(i * 8);
-                int numGeoms = geo_num_geos(clusterGeom);
+                int numGeoms = geo_num_geometries(clusterGeom);
 
                 for (int j = 0; j < numGeoms; j++) {
-                    Pointer subgeo = geo_geo_n(clusterGeom, j + 1);
+                    Pointer subgeo = geo_geometry_n(clusterGeom, j + 1);
 
                     for (int k = 0; k < no_records; k++) {
                         // -1 if there's an error (null value etc.)
