@@ -42,3 +42,6 @@ build/
 
 ### Jupyter Checkpoints ###
 **/.ipynb_checkpoints/
+
+### libmeos, built from MobilityDB (the Dockerfile and JUPYTER_NOTEBOOKS_GUIDE.md) ###
+src/libmeos.so
