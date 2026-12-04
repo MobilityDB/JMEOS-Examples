@@ -54,9 +54,9 @@ jupyter kernelspec list   # should show "rapaio-java"
 
 ### Compiling libmeos.so (inside the jupyter container)
 
-The libmeos.so file is already available but just in case you ever need to create another one :
-
-The native MEOS library must be compiled for Linux. This only needs to be done once.
+The notebooks load libmeos.so from `/workspace/src`, which the repository does not carry:
+build it from MobilityDB, whose C functions `jar/JMEOS-fat.jar` calls. The native MEOS library
+must be compiled for Linux. This only needs to be done once.
 ```bash
 apt-get install -y git cmake gcc g++ libgeos-dev libproj-dev libjson-c-dev libssl-dev libgsl-dev
 
@@ -106,7 +106,7 @@ cd /workspace
 jupyter lab --ip=0.0.0.0 --port=8888 --allow-root --no-browser
 ```
 
-> Compiling `libmeos.so` only needs to be done once (handled by the Dockerfile).
+> Compiling `libmeos.so` only needs to be done once: it stays in `/workspace/src`.
 > After a kernel crash
 >   - manually rerun all cells before the failing cell
 >   - or use **Run > Run All Cells** to restore the full JShell state.
