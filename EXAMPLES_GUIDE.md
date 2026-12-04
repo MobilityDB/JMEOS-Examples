@@ -151,7 +151,7 @@ calculation
 Assembles individual observations into complete ship trajectories.
 
 **Input**: `ais_instants.csv` &#8594; **Output**:
-`ais_trips_new_assemble.csv`
+`ais_trips_new.csv`
 
 ```bash
 mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N03_AIS_Assemble"
@@ -182,8 +182,8 @@ MMSI: 228041600, Number of input instants: 10523
 
 Similar to AIS_Assemble but for synthetic vehicle data in Brussels.
 
-**Input**: `berlinmod_instants.csv` (89K observations from 5 vehicles)
-**Output**: `berlinmod_trips_new_assemble.csv`
+**Input**: `berlinmod_instants.csv` (216,075 observations of 154 trips)
+**Output**: `berlinmod_trips_new.csv`
 
 ```bash
 mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N03_BerlinMOD_Assemble"
@@ -285,7 +285,7 @@ Same concept as AIS_Stream_DB but writes to CSV file instead.
 mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N04_AIS_Stream_File"
 ```
 
-**Output**: `ais_trips_new_stream.csv`
+**Output**: `ais_trips_new.csv`
 
 **Architecture**: Same as AIS_Stream_DB
 ```
@@ -315,7 +315,7 @@ systems
 observations.
 
 **Input**: `berlinmod_trips.csv` (154 trips in HexWKB)
-**Output**: `berlinmod_instants_disassemble.csv` (89,091 sorted
+**Output**: `berlinmod_instants.csv` (216,075 sorted
 observations)
 
 ```bash

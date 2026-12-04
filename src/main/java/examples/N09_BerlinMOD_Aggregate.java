@@ -67,7 +67,6 @@ public class N09_BerlinMOD_Aggregate {
             Pointer interval = interval_in("1 hour", -1);
             OffsetDateTime origin = timestamptz_in("2020-06-01", -1);
 
-            System.out.println("Processing trips...");
 
             // Read and aggregate trips
             String line;
@@ -163,7 +162,7 @@ public class N09_BerlinMOD_Aggregate {
         // Calculate elapsed time
         long endTime = System.currentTimeMillis();
         double timeTaken = (endTime - startTime) / 1000.0;
-        System.out.printf("%nThe program took %.3f seconds to execute%n", timeTaken);
+        System.out.printf("The program took %f seconds to execute%n", timeTaken);
 
         // Finalize MEOS
         meos_finalize();

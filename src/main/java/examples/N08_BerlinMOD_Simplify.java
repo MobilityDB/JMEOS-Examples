@@ -66,7 +66,6 @@ public class N08_BerlinMOD_Simplify {
                 return;
             }
 
-            System.out.println("Reading trips...");
 
             // Read all trips
             String line;
@@ -107,13 +106,10 @@ public class N08_BerlinMOD_Simplify {
 
             reader.close();
 
-            System.out.printf("%n%d records read.%n%d incomplete records ignored.%n%n",
+            System.out.printf("%n%d records read.%n%d incomplete records ignored.%n",
                     noRecords, nulls);
 
             // Simplify the trips
-            System.out.println("Simplifying trips...");
-            System.out.println("Delta distance: " + DELTA_DISTANCE + " meters");
-            System.out.println();
 
             for (TripRecord trip : trips) {
                 // Douglas-Peucker simplification (synchronize = false)
@@ -138,27 +134,6 @@ public class N08_BerlinMOD_Simplify {
                         trip.vehId, dayStr, trip.seq, originalCount, dpCount, sedCount);
             }
 
-            // Print summary statistics
-            System.out.println();
-            System.out.println("Summary:");
-
-            int totalOriginal = 0;
-            int totalDP = 0;
-            int totalSED = 0;
-
-            for (int i = 0; i < trips.size(); i++) {
-                totalOriginal += temporal_num_instants(trips.get(i).trip);
-                totalDP += temporal_num_instants(tripsDP.get(i));
-                totalSED += temporal_num_instants(tripsSED.get(i));
-            }
-
-            double dpReduction = 100.0 * (totalOriginal - totalDP) / totalOriginal;
-            double sedReduction = 100.0 * (totalOriginal - totalSED) / totalOriginal;
-
-            System.out.printf("Total original instants: %d%n", totalOriginal);
-            System.out.printf("Total DP instants: %d (%.1f%% reduction)%n", totalDP, dpReduction);
-            System.out.printf("Total SED instants: %d (%.1f%% reduction)%n", totalSED, sedReduction);
-
         } catch (IOException e) {
             System.err.println("Error reading file: " + e.getMessage());
             e.printStackTrace();
@@ -167,7 +142,7 @@ public class N08_BerlinMOD_Simplify {
         // Calculate elapsed time
         long endTime = System.currentTimeMillis();
         double timeTaken = (endTime - startTime) / 1000.0;
-        System.out.printf("%nThe program took %.3f seconds to execute%n", timeTaken);
+        System.out.printf("The program took %f seconds to execute%n", timeTaken);
 
         // Finalize MEOS
         meos_finalize();

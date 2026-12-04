@@ -167,7 +167,7 @@ public class N06_BerlinMOD_Clip {
                 buf.append("---------");
             }
         }
-        buf.append("\n                | Communes");
+        buf.append("\n                | Commmunes");
         buf.append("\n    --------------");
         for (int j = 1; j < NO_COMMUNES + 2; j++) {
             if (allCommunes || distance[NO_VEHICLES][j] != 0) {

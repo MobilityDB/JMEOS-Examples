@@ -101,7 +101,7 @@ public class N02_AIS_Read {
             return;
         }
 
-        System.out.printf("%n%d records read.%n%d incomplete records ignored.%n",
+        System.out.printf("%n%d num_records read.%n%d incomplete records ignored.%n",
                 noRecords, noNulls);
 
         // Finalize MEOS

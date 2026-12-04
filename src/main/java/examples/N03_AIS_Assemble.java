@@ -66,7 +66,7 @@ public class N03_AIS_Assemble {
         long startTime = System.currentTimeMillis();
 
         // Map to store trips by MMSI
-        Map<Long, TripRecord> trips = new HashMap<>();
+        Map<Long, TripRecord> trips = new LinkedHashMap<>();
         int numShips = 0;
 
         int noRecords = 0;
@@ -190,7 +190,7 @@ public class N03_AIS_Assemble {
 
         // Open the output file
         try (BufferedWriter writer = new BufferedWriter(
-                new FileWriter("data/ais_trips_new_assemble.csv"))) {
+                new FileWriter("data/ais_trips_new.csv"))) {
 
             // Write the header line
             writer.write("mmsi,trip,sog\n");
