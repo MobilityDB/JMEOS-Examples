@@ -57,7 +57,8 @@ jobs:
           mobilitydb-ref: master
           build-libmeos: "true"
 
-      # JMEOS generates its bindings from the catalog at build time; its tests run in its own CI
+      # JMEOS generates its bindings from the catalog at build time, and its build installs the
+      # libmeos.so it finds in jmeos-core/src, as JMEOS's own CI stages them; its tests run there
       - name: Build the JMEOS jar from the derived catalog
         env:
           LD_LIBRARY_PATH: /usr/local/lib
@@ -65,6 +66,7 @@ jobs:
         run: |
           mkdir -p codegen/input
           cp "${{ steps.provision.outputs.catalog-path }}" codegen/input/meos-idl.json
+          cp /usr/local/lib/libmeos.so jmeos-core/src/
           mvn -B -q clean install -DskipTests
 
       - name: The examples print what the C programs they port print
