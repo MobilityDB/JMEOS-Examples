@@ -97,8 +97,6 @@ public class N07_BerlinMOD_Tile {
                     duration, 0.0, torigin, true, noSpeedTilesPtr);
             int noSpeedTiles = noSpeedTilesPtr.getInt(0);
 
-            System.out.printf("Created %d spatial tiles and %d speed tiles%n",
-                    noTripTiles, noSpeedTiles);
 
             // Initialize aggregation arrays
             TripRecord[] tripSplits = new TripRecord[noTripTiles];
@@ -113,7 +111,7 @@ public class N07_BerlinMOD_Tile {
 
             // Read trips file
             BufferedReader reader = new BufferedReader(
-                    new FileReader("src/main/java/examples/data/berlinmod_trips.csv"));
+                    new FileReader("data/berlinmod_trips.csv"));
 
             // Read header
             String headerLine = reader.readLine();
@@ -235,7 +233,7 @@ public class N07_BerlinMOD_Tile {
                         String stboxStr = stbox_out(tilePtr, 0);
                         String intervalStr = interval_out(tripSplits[i].duration);
 
-                        System.out.printf("Tile: %d, Box: %s, Count: %d, Duration: %s, Distance: %.3f%n",
+                        System.out.printf("Tile: %d, Box: %s, Count: %d, Duration: %s, Distance: %f%n",
                                 i, stboxStr, tripSplits[i].count, intervalStr,
                                 tripSplits[i].distance);
                     } catch (Exception e) {
@@ -254,11 +252,12 @@ public class N07_BerlinMOD_Tile {
                 if (speedSplits[i].count > 0) {
                     try {
                         Pointer tilePtr = speedTiles.slice(i * TBOX_SIZE);
-                        String spanStr = tbox_out(tilePtr, 0);
+                        String spanStr = span_out(tbox_to_floatspan(tilePtr), 0);
+                        String periodStr = span_out(tbox_to_tstzspan(tilePtr), 0);
                         String intervalStr = interval_out(speedSplits[i].duration);
 
-                        System.out.printf("Tile: %d, Box: %s, Count: %d, Duration: %s%n",
-                                i, spanStr, speedSplits[i].count, intervalStr);
+                        System.out.printf("Tile: %d, Span: %s, Period: %s, Count: %d, Duration: %s%n",
+                                i, spanStr, periodStr, speedSplits[i].count, intervalStr);
                     } catch (Exception e) {
                         System.err.println("Error printing speed tile " + i + ": " + e.getMessage());
                     }

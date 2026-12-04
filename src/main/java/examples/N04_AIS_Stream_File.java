@@ -121,17 +121,15 @@ public class N04_AIS_Stream_File {
              * Section 1: Open the output file
              ***************************************************************************/
 
-            System.out.println("Creating output file...");
             fileOut = new BufferedWriter(
-                    new FileWriter("src/main/java/examples/data/ais_trips_new_stream.csv"));
+                    new FileWriter("data/ais_trips_new.csv"));
 
             /***************************************************************************
              * Section 2: Open the input AIS file
              ***************************************************************************/
 
-            System.out.println("Opening input file...");
             fileIn = new BufferedReader(
-                    new FileReader("src/main/java/examples/data/ais_instants.csv"));
+                    new FileReader("data/ais_instants.csv"));
 
             /***************************************************************************
              * Section 3: Read input file and stream to output file using expandable sequences
@@ -242,7 +240,6 @@ public class N04_AIS_Stream_File {
             }
         }
 
-        System.out.println("Output file created: src/main/java/examples/data/ais_trips_new_stream.csv");
 
         // Finalize MEOS
         meos_finalize();

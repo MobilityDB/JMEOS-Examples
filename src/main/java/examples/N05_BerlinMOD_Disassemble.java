@@ -54,10 +54,9 @@ public class N05_BerlinMOD_Disassemble {
         List<InstantRecord> allInstants = new ArrayList<>();
 
         try {
-            System.out.println("Reading trips from berlinmod_trips.csv...");
 
             BufferedReader reader = new BufferedReader(
-                    new FileReader("src/main/java/examples/data/berlinmod_trips.csv"));
+                    new FileReader("data/berlinmod_trips.csv"));
 
             // Read header
             String headerLine = reader.readLine();
@@ -104,13 +103,11 @@ public class N05_BerlinMOD_Disassemble {
             }
 
             reader.close();
-            System.out.printf("%d trip records read%n", recordsIn);
 
             /***************************************************************************
              * Section 2: Disassemble trips
              ***************************************************************************/
 
-            System.out.println("Disassembling trips into instants...");
 
             for (TripRecord trip : trips) {
                 if (trip.tripPointer == null) {
@@ -149,7 +146,7 @@ public class N05_BerlinMOD_Disassemble {
                         // Split by @ to separate geometry from timestamp
                         int atIndex = instStr.lastIndexOf('@');
                         if (atIndex > 0) {
-                            instRec.geom = instStr.substring(0, atIndex);
+                            instRec.geom = geo_as_ewkt(tgeo_start_value(instPtr), 6);
                             String tsStr = instStr.substring(atIndex + 1);
                             instRec.timestamp = timestamptz_in(tsStr, -1);
                         } else {
@@ -165,23 +162,20 @@ public class N05_BerlinMOD_Disassemble {
                 }
             }
 
-            System.out.printf("%d instant records extracted%n", allInstants.size());
 
             /***************************************************************************
              * Section 3: Sort by timestamp
              ***************************************************************************/
 
-            System.out.println("Sorting instants by timestamp...");
             Collections.sort(allInstants);
 
             /***************************************************************************
              * Section 4: Write to output file
              ***************************************************************************/
 
-            System.out.println("Writing instants to berlinmod_instants_disassemble.csv...");
 
             BufferedWriter writer = new BufferedWriter(
-                    new FileWriter("src/main/java/examples/data/berlinmod_instants_disassemble.csv"));
+                    new FileWriter("data/berlinmod_instants.csv"));
 
             // Write header
             writer.write("tripid,vehid,day,seqno,geom,t\n");
@@ -198,8 +192,8 @@ public class N05_BerlinMOD_Disassemble {
 
             writer.close();
 
-            System.out.printf("%d trip records read from file 'berlinmod_trips.csv'.%n", recordsIn);
-            System.out.printf("%d observation records written in file 'berlinmod_instants_disassemble.csv'.%n",
+            System.out.printf("%d trip records read from file 'berlimod_trips.csv'.%n", recordsIn);
+            System.out.printf("%d observation records written in file 'berlimod_instants.csv'.%n",
                     allInstants.size());
 
         } catch (IOException e) {

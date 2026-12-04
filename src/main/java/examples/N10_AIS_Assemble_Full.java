@@ -27,7 +27,7 @@ import static functions.GeneratedFunctions.*;
  * - Filters duplicate timestamps
  * - Uses dynamic memory allocation (ArrayList expansion)
  *
- * Input: data/aisdk-2026-02-13.csv (full day of AIS data)
+ * Input: data/aisdk-2025-03-01.csv (full day of AIS data)
  *
  * CSV Format:
  * Timestamp,Type A,MMSI,Latitude,Longitude,Navigational status,ROT,SOG,...
@@ -106,9 +106,9 @@ public class N10_AIS_Assemble_Full {
         int noErrRecords = 0;
 
         try {
-            System.out.println("Opening input file: data/aisdk-2026-02-13.csv");
+            System.out.println("Opening input file: data/aisdk-2025-03-01.csv");
             BufferedReader reader = new BufferedReader(
-                    new FileReader("src/main/java/examples/data/aisdk-2026-02-13.csv"));
+                    new FileReader("data/aisdk-2025-03-01.csv"));
 
             // Read header line
             String headerLine = reader.readLine();

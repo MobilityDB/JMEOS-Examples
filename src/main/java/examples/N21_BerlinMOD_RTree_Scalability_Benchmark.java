@@ -53,8 +53,8 @@ public class N21_BerlinMOD_RTree_Scalability_Benchmark {
     // Configuration
     // -------------------------------------------------------------------------
 
-    private static final String COMMUNES_FILE = "src/main/java/examples/data/brussels_communes.csv";
-    private static final String VEHICLES_FILE  = "src/main/java/examples/data/berlinmod_instants.csv";
+    private static final String COMMUNES_FILE = "data/brussels_communes.csv";
+    private static final String VEHICLES_FILE  = "data/berlinmod_instants.csv";
 
     /** Scales to benchmark: number of indexed regions for each run. */
     private static final int[] SCALES = {19, 50, 75, 100, 500, 1000, 2000, 10_000};

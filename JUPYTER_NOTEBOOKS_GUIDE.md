@@ -56,11 +56,13 @@ jupyter kernelspec list   # should show "rapaio-java"
 
 The notebooks load libmeos.so from `/workspace/src`, which the repository does not carry:
 build it from MobilityDB, whose C functions `jar/JMEOS-fat.jar` calls. The native MEOS library
-must be compiled for Linux. This only needs to be done once.
+must be compiled for Linux. The notebooks read their data from the same clone, in
+`/usr/local/src/MobilityDB/meos/examples/data`, the data every binding's examples share.
+This only needs to be done once.
 ```bash
 apt-get install -y git cmake gcc g++ libgeos-dev libproj-dev libjson-c-dev libssl-dev libgsl-dev
 
-cd /tmp
+cd /usr/local/src
 git clone --depth 1 https://github.com/MobilityDB/MobilityDB.git
 cd MobilityDB
 mkdir build && cd build

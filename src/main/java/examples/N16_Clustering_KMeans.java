@@ -42,9 +42,9 @@ public class N16_Clustering_KMeans {
     private static final int BATCH_SIZE = 1000;
     private static final int NUM_CLUSTERS = 10;
     private static final int NUM_SAMPLES = 5;
-    private static final String DATA_DIR = "src/main/java/examples/data/";
+    private static final String DATA_DIR = "data/";
     private static final String INPUT_FILE = DATA_DIR + "popplaces.csv";
-    private static final String OUTPUT_FILE = DATA_DIR + "popplaces_clustered.csv";
+    private static final String OUTPUT_FILE = DATA_DIR + "popplaces_new.csv";
 
     /**
      * Record representing a populated place

@@ -1,0 +1,74 @@
+name: Examples print what their C programs print
+
+# Each program under src/main/java/examples that tools/compare-examples.sh lists ports a C program
+# of MobilityDB's meos/examples. The job derives the catalog and libmeos at MobilityDB master
+# through the shared provision-meos action, builds JMEOS main against them, and runs each C program
+# and its Java port in a copy of meos/examples, the data every binding's examples read: the two must
+# print the same lines and write the same files.
+
+on:
+  push:
+  pull_request:
+  # MobilityDB master and JMEOS main move without this repository: a daily run is what notices.
+  schedule:
+    - cron: '41 7 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Name git's default branch
+        run: git config --global init.defaultBranch main
+
+      - name: Checkout the examples
+        uses: actions/checkout@v7
+
+      - name: Checkout JMEOS main
+        uses: actions/checkout@v7
+        with:
+          repository: MobilityDB/JMEOS
+          ref: main
+          path: _jmeos
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Cache Maven packages
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-maven-${{ hashFiles('_jmeos/**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-maven-
+
+      - name: Provision MEOS catalog + libmeos
+        id: provision
+        uses: MobilityDB/MEOS-API/.github/actions/provision-meos@master
+        with:
+          mobilitydb-ref: master
+          build-libmeos: "true"
+
+      # JMEOS generates its bindings from the catalog at build time; its tests run in its own CI
+      - name: Build the JMEOS jar from the derived catalog
+        env:
+          LD_LIBRARY_PATH: /usr/local/lib
+        working-directory: _jmeos
+        run: |
+          mkdir -p codegen/input
+          cp "${{ steps.provision.outputs.catalog-path }}" codegen/input/meos-idl.json
+          mvn -B -q clean install -DskipTests
+
+      - name: The examples print what the C programs they port print
+        env:
+          PKG_CONFIG_PATH: /usr/local/lib/pkgconfig
+          LD_LIBRARY_PATH: /usr/local/lib
+        run: tools/compare-examples.sh "${{ steps.provision.outputs.mobilitydb-src }}" _jmeos/jar/JMEOS-fat.jar

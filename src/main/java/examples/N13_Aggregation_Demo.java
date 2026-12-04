@@ -21,7 +21,7 @@ import static functions.GeneratedFunctions.*;
 public class N13_Aggregation_Demo {
 
     // Configuration
-    private static final String DATA_DIR = "src/main/java/examples/data/";
+    private static final String DATA_DIR = "data/";
     private static final int NO_GROUPS = 10;
 
     /**

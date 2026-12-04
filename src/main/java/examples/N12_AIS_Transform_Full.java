@@ -31,8 +31,8 @@ import static functions.GeneratedFunctions.*;
  * Use case: Convert geographic coordinates to a projected coordinate system
  * for accurate distance calculations and spatial analysis in Denmark region.
  *
- * Input:  data/aisdk-2026-02-13.csv (WGS84 coordinates)
- * Output: data/aisdk-2026-02-13_25832.csv (UTM coordinates)
+ * Input:  data/aisdk-2025-03-01.csv (WGS84 coordinates)
+ * Output: data/aisdk-2025-03-01_25832.csv (UTM coordinates)
  */
 public class N12_AIS_Transform_Full {
 
@@ -135,14 +135,14 @@ public class N12_AIS_Transform_Full {
 
         try {
             // Open input file
-            System.out.println("Opening input file: data/aisdk-2026-02-13.csv");
+            System.out.println("Opening input file: data/aisdk-2025-03-01.csv");
             reader = new BufferedReader(
-                    new FileReader("src/main/java/examples/data/aisdk-2026-02-13.csv"));
+                    new FileReader("data/aisdk-2025-03-01.csv"));
 
             // Open output file
-            System.out.println("Creating output file: data/aisdk-2026-02-13_25832.csv");
+            System.out.println("Creating output file: data/aisdk-2025-03-01_25832.csv");
             writer = new BufferedWriter(
-                    new FileWriter("src/main/java/examples/data/aisdk-2026-02-13_25832.csv"));
+                    new FileWriter("data/aisdk-2025-03-01_25832.csv"));
 
             // Read and skip header line
             String headerLine = reader.readLine();
@@ -235,7 +235,7 @@ public class N12_AIS_Transform_Full {
         double timeTaken = (endTime - startTime) / 1000.0;
         System.out.printf("The program took %.3f seconds to execute\n", timeTaken);
 
-        System.out.println("\nOutput file created: data/aisdk-2026-02-13_25832.csv");
+        System.out.println("\nOutput file created: data/aisdk-2025-03-01_25832.csv");
         System.out.println("  Format: Timestamp,MMSI,X(Easting),Y(Northing),SOG");
         System.out.println("  Coordinate system: EPSG:25832 (ETRS89 / UTM zone 32N)");
 

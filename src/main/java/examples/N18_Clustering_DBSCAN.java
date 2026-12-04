@@ -166,7 +166,7 @@ public class N18_Clustering_DBSCAN {
 
             // Open the input file
             BufferedReader br = new BufferedReader(
-                    new FileReader("src/main/java/examples/data/US.txt"));
+                    new FileReader("data/US.txt"));
 
             // Read the file
             String line;
@@ -267,7 +267,7 @@ public class N18_Clustering_DBSCAN {
 
             // Open the output file
             BufferedWriter writer = new BufferedWriter(
-                    new FileWriter("src/main/java/examples/data/geonames_new.csv"));
+                    new FileWriter("data/geonames_new.csv"));
 
             // Write header
             writer.write("geonameid,name,admin1,geom,cluster\n");

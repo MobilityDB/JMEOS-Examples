@@ -45,3 +45,6 @@ build/
 
 ### libmeos, built from MobilityDB (the Dockerfile and JUPYTER_NOTEBOOKS_GUIDE.md) ###
 src/libmeos.so
+
+# The examples read and write the data of MobilityDB's meos/examples, never a copy here
+src/main/java/examples/data/
