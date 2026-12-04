@@ -57,7 +57,7 @@ public class N05_BerlinMOD_Disassemble {
             System.out.println("Reading trips from berlinmod_trips.csv...");
 
             BufferedReader reader = new BufferedReader(
-                    new FileReader("src/main/java/examples/data/berlinmod_trips.csv"));
+                    new FileReader("data/berlinmod_trips.csv"));
 
             // Read header
             String headerLine = reader.readLine();
@@ -181,7 +181,7 @@ public class N05_BerlinMOD_Disassemble {
             System.out.println("Writing instants to berlinmod_instants_disassemble.csv...");
 
             BufferedWriter writer = new BufferedWriter(
-                    new FileWriter("src/main/java/examples/data/berlinmod_instants_disassemble.csv"));
+                    new FileWriter("data/berlinmod_instants_disassemble.csv"));
 
             // Write header
             writer.write("tripid,vehid,day,seqno,geom,t\n");

@@ -107,7 +107,7 @@ public class N04_AIS_Store {
             meos_initialize_error_handler(errorHandler);
 
             BufferedReader reader = new BufferedReader(
-                    new FileReader("src/main/java/examples/data/ais_instants.csv"));
+                    new FileReader("data/ais_instants.csv"));
 
             /***************************************************************************
              * Section 3: Read input file line by line and save each observation as a

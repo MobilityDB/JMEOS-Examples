@@ -84,7 +84,7 @@ public class N03_BerlinMOD_Assemble {
         int noNulls = 0;
 
         try (BufferedReader reader = new BufferedReader(
-                new FileReader("src/main/java/examples/data/berlinmod_instants.csv"))) {
+                new FileReader("data/berlinmod_instants.csv"))) {
 
             // Read the first line with headers
             String headerLine = reader.readLine();
@@ -182,7 +182,7 @@ public class N03_BerlinMOD_Assemble {
 
         // Open the output file
         try (BufferedWriter writer = new BufferedWriter(
-                new FileWriter("src/main/java/examples/data/berlinmod_trips_new_assemble.csv"))) {
+                new FileWriter("data/berlinmod_trips_new_assemble.csv"))) {
 
             System.out.println("Assembled trips written to file 'berlinmod_trips_new_assemble.csv'");
 

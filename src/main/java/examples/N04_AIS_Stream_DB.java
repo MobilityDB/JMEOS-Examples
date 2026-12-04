@@ -159,7 +159,7 @@ public class N04_AIS_Stream_DB {
              ***************************************************************************/
 
             BufferedReader reader = new BufferedReader(
-                    new FileReader("src/main/java/examples/data/ais_instants.csv"));
+                    new FileReader("data/ais_instants.csv"));
 
             /***************************************************************************
              * Section 3: Read input file and stream to database using expandable sequences

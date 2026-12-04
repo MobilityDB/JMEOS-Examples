@@ -42,7 +42,7 @@ public class N02_AIS_Read {
         int noRecords = 0;
         int noNulls = 0;
 
-        try (BufferedReader reader = new BufferedReader(new FileReader("src/main/java/examples/data/ais_instants.csv"))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader("data/ais_instants.csv"))) {
             // Read the first line with headers
             String headerLine = reader.readLine();
             if (headerLine == null) {

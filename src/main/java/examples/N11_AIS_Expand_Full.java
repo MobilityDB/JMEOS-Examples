@@ -35,7 +35,7 @@ import static functions.GeneratedFunctions.*;
  * - Append subsequent instants using temporal_append_tinstant()
  * - MEOS handles memory expansion automatically
  *
- * Input: data/aisdk-2026-02-13.csv (full day of AIS data)
+ * Input: data/aisdk-2025-03-01.csv (full day of AIS data)
  */
 public class N11_AIS_Expand_Full {
 
@@ -114,9 +114,9 @@ public class N11_AIS_Expand_Full {
         int noErrRecords = 0;
 
         try {
-            System.out.println("Opening input file: data/aisdk-2026-02-13.csv");
+            System.out.println("Opening input file: data/aisdk-2025-03-01.csv");
             BufferedReader reader = new BufferedReader(
-                    new FileReader("src/main/java/examples/data/aisdk-2026-02-13.csv"));
+                    new FileReader("data/aisdk-2025-03-01.csv"));
 
             // Read header line
             String headerLine = reader.readLine();

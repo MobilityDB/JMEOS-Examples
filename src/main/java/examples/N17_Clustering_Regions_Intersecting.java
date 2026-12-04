@@ -136,7 +136,7 @@ public class N17_Clustering_Regions_Intersecting {
         try {
             // Open the input file
             BufferedReader br = new BufferedReader(
-                    new FileReader("src/main/java/examples/data/regions.csv"));
+                    new FileReader("data/regions.csv"));
 
             // Read the first line of the file with the headers
             br.readLine();
@@ -205,7 +205,7 @@ public class N17_Clustering_Regions_Intersecting {
 
             // Open the output file
             BufferedWriter writer = new BufferedWriter(
-                    new FileWriter("src/main/java/examples/data/regions_new.csv"));
+                    new FileWriter("data/regions_new.csv"));
 
             // Write the header line in the output file
             writer.write("id,geom,cluster\n");

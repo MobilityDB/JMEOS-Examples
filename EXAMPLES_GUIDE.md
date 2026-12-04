@@ -39,8 +39,10 @@ mvn install:install-file \
 # Compile all examples
 mvn clean compile
 
-# Run any example
-mvn exec:java -Dexec.mainClass="examples.ProgramName"
+# Run any example from MobilityDB's meos/examples, whose data/ directory holds the data
+# every binding's examples read and write; -f names this project to Maven
+cd /usr/local/src/MobilityDB/meos/examples
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.ProgramName"
 
 # Run tests
 mvn test
@@ -71,7 +73,7 @@ interpolations:
 - **Sequence Set**: Multiple sequences
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N01_Hello_World"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N01_Hello_World"
 ```
 
 **Output**: WKT and MF-JSON representations of temporal types
@@ -90,7 +92,7 @@ Same as Hello_World but uses **geodetic coordinates** (latitude
 longitude on Earth's surface) instead of planar coordinates.
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N01_Hello_World_Geodetic"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N01_Hello_World_Geodetic"
 ```
 
 **Difference from Hello_World**:
@@ -107,7 +109,7 @@ An introduction to MEOS exception types.
 This demo demonstrates scenarios where MEOS throws exceptions and how to handle them correctly using JMEOS.
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N01_ErrorHandlingDemo"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N01_ErrorHandlingDemo"
 ```
 
 ---
@@ -125,7 +127,7 @@ T,MMSI,Latitude,Longitude,SOG
 ```
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N02_AIS_Read"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N02_AIS_Read"
 ```
 
 **Output**: Sample records converted to temporal points
@@ -152,7 +154,7 @@ Assembles individual observations into complete ship trajectories.
 `ais_trips_new_assemble.csv`
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N03_AIS_Assemble"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N03_AIS_Assemble"
 ```
 
 **Process**:
@@ -184,7 +186,7 @@ Similar to AIS_Assemble but for synthetic vehicle data in Brussels.
 **Output**: `berlinmod_trips_new_assemble.csv`
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N03_BerlinMOD_Assemble"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N03_BerlinMOD_Assemble"
 ```
 
 **Differences from AIS**:
@@ -215,7 +217,7 @@ docker run --name postgres-mobilitydb \
 ```
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N04_AIS_Store"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N04_AIS_Store"
 ```
 
 **Note**: as explained in the source file and in the "Troubleshooting"
@@ -243,7 +245,7 @@ Processes large AIS datasets by streaming to database instead of holding
 everything in memory.
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N04_AIS_Stream_DB"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N04_AIS_Stream_DB"
 ```
 
 **Architecture**: Expandable Sequences (FAITHFUL to C)
@@ -280,7 +282,7 @@ Record → Append to expandable sequence → When full (1000 instants)
 Same concept as AIS_Stream_DB but writes to CSV file instead.
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N04_AIS_Stream_File"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N04_AIS_Stream_File"
 ```
 
 **Output**: `ais_trips_new_stream.csv`
@@ -317,7 +319,7 @@ observations.
 observations)
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N05_BerlinMOD_Disassemble"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N05_BerlinMOD_Disassemble"
 ```
 
 **Process**:
@@ -350,7 +352,7 @@ Analyzes how much distance vehicles travel in each Brussels commune
 - `berlinmod_trips.csv` - 154 vehicle trips
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N06_BerlinMOD_Clip"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N06_BerlinMOD_Clip"
 ```
 
 **Process**:
@@ -384,7 +386,7 @@ Veh | Distance |  1    2    3  ... | Inside | Outside
 Divides space and time into regular grids (tiles) and aggregates trips.
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N07_BerlinMOD_Tile"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N07_BerlinMOD_Tile"
 ```
 
 **Two types of tiles**:
@@ -431,7 +433,7 @@ Speed
 Reduces trajectory complexity while preserving shape.
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N08_BerlinMOD_Simplify"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N08_BerlinMOD_Simplify"
 ```
 
 **Two algorithms**:
@@ -471,7 +473,7 @@ statistics
 Calculates how many vehicles are active simultaneously at each hour.
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N09_BerlinMOD_Aggregate"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N09_BerlinMOD_Aggregate"
 ```
 
 **Process**:
@@ -515,7 +517,7 @@ STBOX X((473212,6578740),(499152,6607165)), T([2020-06-01, 2020-06-11])
 **Concepts**: Large-scale trajectory assembly, data validation
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N10_AIS_Assemble_Full"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N10_AIS_Assemble_Full"
 ```
 
 **Process**:
@@ -557,7 +559,7 @@ Duplicate timestamps: Filtered
 **Concepts**: Expandable sequences, memory optimization
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N11_AIS_Expand_Full"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N11_AIS_Expand_Full"
 ```
 
 **Architecture**: Incremental Building
@@ -600,7 +602,7 @@ Pointer newSeq = temporal_append_tinstant(
 Transform AIS coordinates from **geographic** (lat/lon) to **projected** (meters).
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N12_AIS_Transform_Full"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N12_AIS_Transform_Full"
 ```
 
 **Transformation**:
@@ -642,7 +644,7 @@ String ewkt = geo_as_ewkt(utm, 6);
 Demonstrates the PostgreSQL aggregate function pattern (transition function + final function) for combining multiple temporal/spatial objects.
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N13_Aggregation_Demo"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N13_Aggregation_Demo"
 ```
 
 **Three Aggregation Examples**:
@@ -699,7 +701,7 @@ Pointer result = finalfn(state);  // Produce result
 Demonstrates RTree spatial indexing for fast spatial/temporal queries.
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N14_RTree_Index"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N14_RTree_Index"
 ```
 
 **The Problem**: Finding boxes in a region
@@ -745,7 +747,7 @@ Pointer id = index_result_id(result, i);   // the i-th id, read with id.getLong(
 Demonstrates building temporal point sequences from coordinate arrays instead of individual instants.
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N15_TPoint_MakeCoords"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N15_TPoint_MakeCoords"
 ```
 
 Pass arrays directly to create your sequence of TPoints without
@@ -771,7 +773,7 @@ Pointer seq = tpointseq_make_coords(xPtr, yPtr, zPtr, timesPtr, ...);
 Groups geographic points into K clusters based on proximity.
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N16_Clustering_KMeans"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N16_Clustering_KMeans"
 ```
 
 **Input**: `popplaces.csv` (30 cities)
@@ -800,7 +802,7 @@ Pointer geo_cluster_kmeans(geometries, count, k, nclustersPtr)
 Groups geometries based on spatial relationships (touching/proximity).
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N17_Clustering_Topological"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N17_Clustering_Topological"
 ```
 
 **Input**: `regions.csv`
@@ -831,7 +833,7 @@ geo_cluster_within(geometries, count, distance, numClustersPtr);
 Finds clusters based on density and identifies isolated points as noise.
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N18_Clustering_DBSCAN"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N18_Clustering_DBSCAN"
 ```
 
 **Input**: `US.txt` (geonames schools)
@@ -871,7 +873,7 @@ overlaid on an OpenStreetMap background. The map is fixed; only the moving point
 trail are redrawn frame by frame.
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N19_ParisTrajectoryStaticMaps"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N19_ParisTrajectoryStaticMaps"
 ```
 
 **Output**: `paris_trajectory.mov`
@@ -903,7 +905,7 @@ Extends N19 with an important addition: trajectory data is pulled live from a
 **MobilityDB** database instead of being hardcoded
 
 ```bash
-mvn exec:java -Dexec.mainClass="examples.N20_AISTrajectoryWithTimestamp"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N20_AISTrajectoryWithTimestamp"
 ```
 
 **Output**: `ais_trajectory.mov`
@@ -944,7 +946,9 @@ Point  point    = ConversionUtils.gserialized_to_shapely_point(geo, 15);
 
 ## Data Files
 
-All data files are in `src/main/java/examples/data/`:
+The examples read and write the files of MobilityDB's
+[meos/examples/data](https://github.com/MobilityDB/MobilityDB/tree/master/meos/examples/data),
+the data the C programs they port and every binding's examples share:
 
 ### AIS Dataset (Ship Tracking)
 - `ais_instants.csv` - 50K+ ship observations (5 ships, ~24 hours)
@@ -958,7 +962,7 @@ All data files are in `src/main/java/examples/data/`:
 - Coordinate system: EPSG:4326 (WGS84 lat/lon)
 
 ### BerlinMOD Dataset (Vehicle Tracking)
-- `berlinmod_instants.csv` - 89K observations (5 vehicles, 11 days)
+- `berlinmod_instants.csv` - 216,075 observations of 154 trips
 - `berlinmod_trips.csv` - 154 trips in HexWKB format
 - `brussels_communes.csv` - 19 Brussels municipalities
 - `brussels_region.csv` - Brussels boundary
@@ -1109,10 +1113,10 @@ String wkb = geo_out(transformed);
 ### ClassNotFoundException
 ```bash
 # ❌ Wrong
-mvn exec:java -Dexec.mainClass="AIS_Read"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="AIS_Read"
 
 # ✅ Correct (include package)
-mvn exec:java -Dexec.mainClass="examples.N02_AIS_Read"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N02_AIS_Read"
 ```
 
 ### NoClassDefFoundError / Could not resolve dependencies

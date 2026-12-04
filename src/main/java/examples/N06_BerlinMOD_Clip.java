@@ -58,7 +58,7 @@ public class N06_BerlinMOD_Clip {
     private static boolean readCommunes() {
         try {
             BufferedReader reader = new BufferedReader(
-                    new FileReader("src/main/java/examples/data/brussels_communes.csv"));
+                    new FileReader("data/brussels_communes.csv"));
 
             // Read header
             String headerLine = reader.readLine();
@@ -110,7 +110,7 @@ public class N06_BerlinMOD_Clip {
     private static boolean readBrusselsRegion() {
         try {
             BufferedReader reader = new BufferedReader(
-                    new FileReader("src/main/java/examples/data/brussels_region.csv"));
+                    new FileReader("data/brussels_region.csv"));
 
             // Read header
             String headerLine = reader.readLine();
@@ -253,7 +253,7 @@ public class N06_BerlinMOD_Clip {
 
         try {
             BufferedReader reader = new BufferedReader(
-                    new FileReader("src/main/java/examples/data/berlinmod_trips.csv"));
+                    new FileReader("data/berlinmod_trips.csv"));
 
             // Read header
             String headerLine = reader.readLine();

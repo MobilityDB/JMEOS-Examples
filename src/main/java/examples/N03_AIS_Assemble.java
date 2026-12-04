@@ -73,7 +73,7 @@ public class N03_AIS_Assemble {
         int noNulls = 0;
 
         try (BufferedReader reader = new BufferedReader(
-                new FileReader("src/main/java/examples/data/ais_instants.csv"))) {
+                new FileReader("data/ais_instants.csv"))) {
 
             // Read the first line with headers
             String headerLine = reader.readLine();
@@ -190,7 +190,7 @@ public class N03_AIS_Assemble {
 
         // Open the output file
         try (BufferedWriter writer = new BufferedWriter(
-                new FileWriter("src/main/java/examples/data/ais_trips_new_assemble.csv"))) {
+                new FileWriter("data/ais_trips_new_assemble.csv"))) {
 
             // Write the header line
             writer.write("mmsi,trip,sog\n");
