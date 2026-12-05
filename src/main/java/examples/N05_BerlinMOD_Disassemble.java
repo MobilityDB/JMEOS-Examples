@@ -192,8 +192,8 @@ public class N05_BerlinMOD_Disassemble {
 
             writer.close();
 
-            System.out.printf("%d trip records read from file 'berlimod_trips.csv'.%n", recordsIn);
-            System.out.printf("%d observation records written in file 'berlimod_instants.csv'.%n",
+            System.out.printf("%d trip records read from file 'berlinmod_trips.csv'.%n", recordsIn);
+            System.out.printf("%d observation records written in file 'berlinmod_instants.csv'.%n",
                     allInstants.size());
 
         } catch (IOException e) {
