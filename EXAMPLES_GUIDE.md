@@ -31,8 +31,8 @@ cd /usr/local/jmeos-examples
 mvn install:install-file \
   -Dfile=src/jar/JMEOS-fat.jar \
   -DgroupId=org.jmeos \
-  -DartifactId=jmeos \
-  -Dversion=1.0-SNAPSHOT \
+  -DartifactId=jmeos-core \
+  -Dversion=1.4.0 \
   -Dpackaging=jar \
   -DgeneratePom=true
 
@@ -54,7 +54,8 @@ mvn test -Dtest=TestFile#testName
 > repository (`~/.m2`). It only needs to be run once per container: if you restart
 > the container, `~/.m2` is preserved as long as you don't recreate it.
 > The `-DgeneratePom=true` flag is required to avoid a "POM is missing" warning
-> that would prevent dependency resolution.
+> that would prevent dependency resolution. `mvn install` in a JMEOS checkout installs the
+> same coordinate, with the libraries the jar depends on.
 
 ---
 
@@ -1121,14 +1122,14 @@ mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N02_AIS_Re
 
 ### NoClassDefFoundError / Could not resolve dependencies
 If you get `NoClassDefFoundError: functions/error_handler_fn` or
-`Could not find artifact org.jmeos:jmeos:jar:1.0-SNAPSHOT`, the fat JAR
+`Could not find artifact org.jmeos:jmeos-core:jar:1.4.0`, the fat JAR
 has not been registered in the local Maven repository. Run:
 ```bash
 mvn install:install-file \
   -Dfile=src/jar/JMEOS-fat.jar \
   -DgroupId=org.jmeos \
-  -DartifactId=jmeos \
-  -Dversion=1.0-SNAPSHOT \
+  -DartifactId=jmeos-core \
+  -Dversion=1.4.0 \
   -Dpackaging=jar \
   -DgeneratePom=true
 ```
