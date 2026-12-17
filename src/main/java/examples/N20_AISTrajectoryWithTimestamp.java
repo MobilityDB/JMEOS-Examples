@@ -1,6 +1,6 @@
 package examples;
 
-import functions.error_handler;
+import functions.MeosErrorHandler;
 import functions.error_handler_fn;
 import org.jcodec.api.awt.AWTSequenceEncoder;
 import jnr.ffi.Memory;
@@ -40,7 +40,7 @@ public class N20_AISTrajectoryWithTimestamp {
 
             // Initialize MEOS
             meos_initialize_timezone("UTC");
-            error_handler_fn error_handler = new error_handler();
+            error_handler_fn error_handler = new MeosErrorHandler();
             meos_initialize_error_handler(error_handler);
 
             // Extract from MobilityDB

@@ -3,8 +3,8 @@ package examples;
 import functions.*;
 import static functions.GeneratedFunctions.*;
 import jnr.ffi.Pointer;
-import types.basic.tfloat.TFloatInst;
-import types.basic.tpoint.tgeom.TGeomPointInst;
+import types.TFloat;
+import types.TGeomPoint;
 
 /**
  * Demonstration of the JMEOS error-handling system.
@@ -15,19 +15,19 @@ import types.basic.tpoint.tgeom.TGeomPointInst;
  * Exception hierarchy (see functions/MeosErrorHandler):
  *
  *   MeosException  (base, code + message)
- *   ├── MeosInternalError          (1)  - internal MEOS bug
- *   ├── MeosInternalTypeError      (2)  - internal type mismatch          [test 7]
- *   ├── MeosValueOutOfRangeError   (3)  - mathematical domain error
- *   ├── MeosDivisionByZeroError    (4)  - division by zero
- *   ├── MeosMemoryAllocError       (5)  - memory allocation failure
- *   ├── MeosAggregationError       (6)  - aggregation inconsistency
- *   ├── MeosDirectoryError         (7)  - directory not found
- *   ├── MeosFileError              (8)  - file I/O error
- *   ├── MeosInvalidArgValueError   (12) - argument value out of logical range  [tests 2, 3, 4]
- *   ├── MeosFeatureNotSupported    (13) - operation not supported for this type
- *   ├── MeosMfJsonInputError       (20) - malformed MF-JSON input          [test 5]
- *   ├── MeosTextInputError         (22) - malformed WKT / text input       [test 1]
- *   ├── MeosWkbInputError          (24) - malformed WKB / hexWKB input     [test 6]
+ *   ├── MeosInternalErrorException        (1)  - internal MEOS bug
+ *   ├── MeosInternalTypeErrorException    (2)  - internal type mismatch          [test 7]
+ *   ├── MeosValueOutOfRangeException      (3)  - mathematical domain error
+ *   ├── MeosDivisionByZeroException       (4)  - division by zero
+ *   ├── MeosMemoryAllocErrorException     (5)  - memory allocation failure
+ *   ├── MeosAggregationErrorException     (6)  - aggregation inconsistency
+ *   ├── MeosDirectoryErrorException       (7)  - directory not found
+ *   ├── MeosFileErrorException            (8)  - file I/O error
+ *   ├── MeosInvalidArgValueException      (12) - argument value out of logical range  [tests 2, 3, 4]
+ *   ├── MeosFeatureNotSupportedException  (13) - operation not supported for this type
+ *   ├── MeosMFJSONInputException          (20) - malformed MF-JSON input          [test 5]
+ *   ├── MeosTextInputException            (22) - malformed WKT / text input       [test 1]
+ *   ├── MeosWKBInputException             (24) - malformed WKB / hexWKB input     [test 6]
  *   └── ...
  */
 public class N01_ErrorHandlingDemo {
@@ -72,13 +72,13 @@ public class N01_ErrorHandlingDemo {
     }
 
     // =========================================================================
-    // TEST 1 - MeosTextInputError (code 22)
+    // TEST 1 - MeosTextInputException (code 22)
     //
     // At the moment (26-03-17) this test is broken since MEOS doesn't currently
     //      emit an error via meos_error(level, code, message) but just prints it.
     // However, as soon as this behavior is fixed in MEOS, this test will work properly.
     //
-    // See test nb°7 for another example of another MeosTextInputError case
+    // See test nb°7 for another example of another MeosTextInputException case
     // =========================================================================
     /**
      * The geometry itself is well-formed but the timestamp field is incorrect
@@ -87,25 +87,25 @@ public class N01_ErrorHandlingDemo {
      */
     /*
     private static boolean test1_TextInputError() {
-        printHeader(1, "MeosTextInputError (22)",
+        printHeader(1, "MeosTextInputException (22)",
                 "Valid geometry, garbage timestamp from a corrupt AIS record");
         try {
             // Geometry is fine; "not-a-timestamp" makes the temporal parser fail.
-            TGeomPointInst inst = new TGeomPointInst("POINT(1.0 2.0)@not-a-timestamp");
+            TGeomPoint inst = TGeomPoint.fromText("POINT(1.0 2.0)@not-a-timestamp");
             System.out.println(RED + "  ✗ No exception raised: got: " + inst + RESET);
             return false;
-        } catch (MeosTextInputError e) {
+        } catch (MeosTextInputException e) {
             printCaught(e);
             return true;
         } catch (MeosException e) {
-            printWrongType(e, "MeosTextInputError");
+            printWrongType(e, "MeosTextInputException");
             return false;
         }
     }
     */
 
     // =========================================================================
-    // TEST 2 - MeosInvalidArgValueError (code 12): inverted span bounds
+    // TEST 2 - MeosInvalidArgValueException (code 12): inverted span bounds
     // =========================================================================
     /**
      * Scenario: a route-planning service builds a temporal window as an integer
@@ -113,45 +113,45 @@ public class N01_ErrorHandlingDemo {
      * MEOS rejects spans where lower > upper.
      */
     private static boolean test2_InvalidArgValueError_span() {
-        printHeader(2, "MeosInvalidArgValueError (12): inverted span",
+        printHeader(2, "MeosInvalidArgValueException (12): inverted span",
                 "IntSpan with lower (300) > upper (100)");
         try {
             Pointer span = intspan_make(300, 100, true, true);
             System.out.println(RED + "  ✗ No exception raised: pointer: " + span + RESET);
             return false;
-        } catch (MeosInvalidArgValueError e) {
+        } catch (MeosInvalidArgValueException e) {
             printCaught(e);
             return true;
         } catch (MeosException e) {
-            printWrongType(e, "MeosInvalidArgValueError");
+            printWrongType(e, "MeosInvalidArgValueException");
             return false;
         }
     }
 
     // =========================================================================
-    // TEST 3 - MeosInvalidArgValueError (code 12): division by zero
+    // TEST 3 - MeosInvalidArgValueException (code 12): division by zero
     // =========================================================================
     /**
-     * At the moment, the error emitted by MEOS for this operation is MeosInvalidArgValueError
+     * At the moment, the error emitted by MEOS for this operation is MeosInvalidArgValueException
      * but a fix in MEOS is currently in the works. Therefore, the caught exception here
-     * should then be switched to MeosDivisionByZeroError when the fix will be completed.
+     * should then be switched to MeosDivisionByZeroException when the fix will be completed.
      *
-     * NOTE: although MeosDivisionByZeroError (code 4) exists in the exception
+     * NOTE: although MeosDivisionByZeroException (code 4) exists in the exception
      * map, this version of libmeos reports division by zero with code 12
-     * (MeosInvalidArgValueError) and the message "Division by zero".
+     * (MeosInvalidArgValueException) and the message "Division by zero".
      */
     private static boolean test3_InvalidArgValueError_divZero() {
-        printHeader(3, "MeosInvalidArgValueError (12): division by zero",
+        printHeader(3, "MeosInvalidArgValueException (12): division by zero",
                 "Temporal SOG divided by a zero scaling factor (config bug)");
         try {
-            TFloatInst sog = new TFloatInst("12.5@2024-06-01 08:00:00+00");
+            TFloat sog = TFloat.fromText("12.5@2024-06-01 08:00:00+00");
             Pointer result = div_tfloat_float(sog.getInner(), 0.0);
             System.out.println(RED + "  ✗ No exception raised - pointer: " + result + RESET);
             return false;
-        } catch (MeosDivisionByZeroError e) {
+        } catch (MeosDivisionByZeroException e) {
             printCaught(e);
             return true;
-        } catch (MeosInvalidArgValueError e) {
+        } catch (MeosInvalidArgValueException e) {
             // Verify this is indeed the division-by-zero case, not a bounds error.
             if (e.getMessage() != null && e.getMessage().toLowerCase().contains("division")) {
                 printCaught(e);
@@ -161,24 +161,24 @@ public class N01_ErrorHandlingDemo {
                 return true;
             }
             System.out.printf(YELLOW
-                            + "   ⚠ MeosInvalidArgValueError raised but unexpected message: %s%s%n",
+                            + "   ⚠ MeosInvalidArgValueException raised but unexpected message: %s%s%n",
                     e.getMessage(), RESET);
             return false;
         } catch (MeosException e) {
-            printWrongType(e, "MeosInvalidArgValueError");
+            printWrongType(e, "MeosInvalidArgValueException");
             return false;
         }
     }
 
     // =========================================================================
-    // TEST 4 - MeosMfJsonInputError (code 20)
+    // TEST 4 - MeosMFJSONInputException (code 20)
     // =========================================================================
     /**
      * Scenario: a REST endpoint returns MF-JSON describing vessel trajectories.
      * A middleware bug truncates the payload during the transmission → invalid JSON.
      */
     private static boolean test4_MfJsonInputError() {
-        printHeader(4, "MeosMfJsonInputError (20)",
+        printHeader(4, "MeosMFJSONInputException (20)",
                 "Truncated MF-JSON payload from a REST API");
         String truncatedMfJson =
                 "{\"type\":\"MovingPoint\",\"coordinates\":[[1.0,2.0"; // cut off
@@ -186,40 +186,40 @@ public class N01_ErrorHandlingDemo {
             Pointer traj = tgeompoint_from_mfjson(truncatedMfJson);
             System.out.println(RED + "  ✗ No exception raised - pointer: " + traj + RESET);
             return false;
-        } catch (MeosMfJsonInputError e) {
+        } catch (MeosMFJSONInputException e) {
             printCaught(e);
             return true;
         } catch (MeosException e) {
-            printWrongType(e, "MeosMfJsonInputError");
+            printWrongType(e, "MeosMFJSONInputException");
             return false;
         }
     }
 
     // =========================================================================
-    // TEST 5 - MeosWkbInputError (code 24)
+    // TEST 5 - MeosWKBInputException (code 24)
     // =========================================================================
     /**
      * A storage bug flips bytes in one record → invalid WKB structure.
      */
     private static boolean test5_WkbInputError() {
-        printHeader(5, "MeosWkbInputError (24)",
+        printHeader(5, "MeosWKBInputException (24)",
                 "Bit-flipped hexWKB blob from the data warehouse");
         String corruptHexWkb = "DEADBEEFCAFE0123456789ABCDEF";
         try {
             Pointer temp = temporal_from_hexwkb(corruptHexWkb);
             System.out.println(RED + "  ✗ No exception raised - pointer: " + temp + RESET);
             return false;
-        } catch (MeosWkbInputError e) {
+        } catch (MeosWKBInputException e) {
             printCaught(e);
             return true;
         } catch (MeosException e) {
-            printWrongType(e, "MeosWkbInputError");
+            printWrongType(e, "MeosWKBInputException");
             return false;
         }
     }
 
     // =========================================================================
-    // TEST 6 - MeosInternalTypeError (code 2)
+    // TEST 6 - MeosInternalTypeErrorException (code 2)
     // =========================================================================
     /**
      * Scenario: the WKT itself is syntactically broken: missing closing parenthesis on the geometry.
@@ -227,24 +227,24 @@ public class N01_ErrorHandlingDemo {
      * parser, raising an internal type error rather than a text-input error.
      */
     private static boolean test6_InternalTypeError() {
-        printHeader(6, "MeosInternalTypeError (2)",
+        printHeader(6, "MeosInternalTypeErrorException (2)",
                 "Syntactically broken geometry (missing closing parenthesis)");
         try {
             // Missing ')' before '@': MEOS cannot form a valid geometry object.
-            TGeomPointInst inst = new TGeomPointInst("POINT(181.0 91.0@not-a-date");
+            TGeomPoint inst = TGeomPoint.fromText("POINT(181.0 91.0@not-a-date");
             System.out.println(RED + "  ✗ No exception raised - got: " + inst + RESET);
             return false;
-        } catch (MeosInternalTypeError e) {
+        } catch (MeosInternalTypeErrorException e) {
             printCaught(e);
             return true;
         } catch (MeosException e) {
-            printWrongType(e, "MeosInternalTypeError");
+            printWrongType(e, "MeosInternalTypeErrorException");
             return false;
         }
     }
 
     // =========================================================================
-    // TEST 7 - MeosTextInputError (code 22)
+    // TEST 7 - MeosTextInputException (code 22)
     // =========================================================================
     /**
      * Scenario: the WKT itself is syntactically broken: missing closing parenthesis on the geometry.
@@ -252,20 +252,20 @@ public class N01_ErrorHandlingDemo {
      * parser, raising an internal type error rather than a text-input error.
      */
     private static boolean test7_TextInputError() {
-        printHeader(7, "MeosTextInputError", "Completely broken type");
+        printHeader(7, "MeosTextInputException", "Completely broken type");
         try {
-            TGeomPointInst inst = new TGeomPointInst("not-a-wkt"); // wrong type
+            TGeomPoint inst = TGeomPoint.fromText("not-a-wkt"); // wrong type
             System.out.println(RED + "  ✗ No exception raised - got: " + inst + RESET);
             System.out.println(inst);
             return false;
-        } catch (MeosTextInputError e) {
+        } catch (MeosTextInputException e) {
             printCaught(e);
             return true;
-        } catch (MeosInvalidArgError e) {
-            printWrongType(e, "MeosTextInputError");
+        } catch (MeosInvalidArgException e) {
+            printWrongType(e, "MeosTextInputException");
             return false;
         } catch (MeosException e) {
-            printWrongType(e, "MeosTextInputError");
+            printWrongType(e, "MeosTextInputException");
             System.err.println("MEOS error (code " + e.getCode() + ") : " + e.getMessage());
             return false;
         }
@@ -282,7 +282,7 @@ public class N01_ErrorHandlingDemo {
         printHeader(8, "Valid case",
                 "Well-formed AIS TGeomPointInst - no exception expected");
         try {
-            TGeomPointInst inst = new TGeomPointInst(
+            TGeomPoint inst = TGeomPoint.fromText(
                     "SRID=4326;POINT(4.3517 50.8503)@2024-06-01 08:00:00+00");
             System.out.println(GREEN + "  ✓ Parsed successfully: " + inst + RESET);
             return true;

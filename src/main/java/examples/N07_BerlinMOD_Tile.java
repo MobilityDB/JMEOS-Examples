@@ -1,6 +1,6 @@
 package examples;
 
-import functions.error_handler;
+import functions.MeosErrorHandler;
 import functions.error_handler_fn;
 import jnr.ffi.Memory;
 import jnr.ffi.Pointer;
@@ -57,7 +57,7 @@ public class N07_BerlinMOD_Tile {
     }
 
     public static void main(String[] args) {
-        error_handler_fn errorHandler = new error_handler();
+        error_handler_fn errorHandler = new MeosErrorHandler();
 
         // Initialize MEOS
         meos_initialize_timezone("UTC");

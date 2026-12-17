@@ -1,11 +1,11 @@
 package examples;
 
-import functions.error_handler;
+import functions.MeosErrorHandler;
 import functions.error_handler_fn;
 import jnr.ffi.Memory;
 import jnr.ffi.Pointer;
 import jnr.ffi.Runtime;
-import types.temporal.TInterpolation;
+import functions.interpType;
 
 import java.io.*;
 import java.time.OffsetDateTime;
@@ -56,7 +56,7 @@ public class N03_AIS_Assemble {
     }
 
     public static void main(String[] args) {
-        error_handler_fn errorHandler = new error_handler();
+        error_handler_fn errorHandler = new MeosErrorHandler();
 
         // Initialize MEOS
         meos_initialize_timezone("UTC");
@@ -168,7 +168,7 @@ public class N03_AIS_Assemble {
 
             // Create the trip sequence
             trip.trip = tsequence_make(tripInstantsArray, trip.numInstants,
-                    true, true, TInterpolation.LINEAR.getValue(), true);
+                    true, true, interpType.LINEAR.getValue(), true);
 
             // Allocate memory for array of pointers for SOG instants
             Pointer sogInstantsArray = Memory.allocate(runtime, trip.numInstants * Long.BYTES);
@@ -178,7 +178,7 @@ public class N03_AIS_Assemble {
 
             // Create the SOG sequence
             trip.sog = tsequence_make(sogInstantsArray, trip.numInstants,
-                    true, true, TInterpolation.LINEAR.getValue(), true);
+                    true, true, interpType.LINEAR.getValue(), true);
 
             System.out.printf("MMSI: %d, Number of input instants: %d%n",
                     trip.MMSI, trip.numInstants);

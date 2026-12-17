@@ -1,11 +1,11 @@
 package examples;
 
-import functions.error_handler;
+import functions.MeosErrorHandler;
 import functions.error_handler_fn;
 import jnr.ffi.Memory;
 import jnr.ffi.Pointer;
 import jnr.ffi.Runtime;
-import types.temporal.TInterpolation;
+import functions.interpType;
 
 import java.io.*;
 import java.time.LocalDateTime;
@@ -99,7 +99,7 @@ public class N11_AIS_Expand_Full {
     }
 
     public static void main(String[] args) {
-        error_handler_fn errorHandler = new error_handler();
+        error_handler_fn errorHandler = new MeosErrorHandler();
 
         // Initialize MEOS
         meos_initialize_timezone("UTC");
@@ -177,7 +177,7 @@ public class N11_AIS_Expand_Full {
                             Pointer instArray = Memory.allocate(runtime, Long.BYTES);
                             instArray.putPointer(0, inst);
                             trip.trip = tsequence_make(instArray, 1,
-                                    true, true, TInterpolation.LINEAR.getValue(), true);
+                                    true, true, interpType.LINEAR.getValue(), true);
 
                             if (trip.trip == null) {
                                 System.err.printf("\nMMSI: %d, error creating trip sequence\n", trip.MMSI);
@@ -185,7 +185,7 @@ public class N11_AIS_Expand_Full {
                             }
                         } else {
                             // Append instant to existing sequence
-                            Pointer newSeq = temporal_append_tinstant(trip.trip, inst, TInterpolation.LINEAR.getValue(),
+                            Pointer newSeq = temporal_append_tinstant(trip.trip, inst, interpType.LINEAR.getValue(),
                                     0.0, null, true);
 
                             if (newSeq == null) {
@@ -220,7 +220,7 @@ public class N11_AIS_Expand_Full {
                             Pointer instArray = Memory.allocate(runtime, Long.BYTES);
                             instArray.putPointer(0, inst);
                             trip.sog = tsequence_make(instArray, 1,
-                                    true, true, TInterpolation.LINEAR.getValue(), true);
+                                    true, true, interpType.LINEAR.getValue(), true);
 
                             if (trip.sog == null) {
                                 System.err.printf("\nMMSI: %d, error creating SOG sequence\n", trip.MMSI);
@@ -228,7 +228,7 @@ public class N11_AIS_Expand_Full {
                             }
                         } else {
                             // Append instant to existing sequence
-                            Pointer newSeq = temporal_append_tinstant(trip.sog, inst, TInterpolation.LINEAR.getValue(),
+                            Pointer newSeq = temporal_append_tinstant(trip.sog, inst, interpType.LINEAR.getValue(),
                                     0.0, null, true);
 
                             if (newSeq == null) {

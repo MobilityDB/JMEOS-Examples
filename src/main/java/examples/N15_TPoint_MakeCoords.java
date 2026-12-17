@@ -3,7 +3,7 @@ package examples;
 import jnr.ffi.Pointer;
 import jnr.ffi.Memory;
 import jnr.ffi.Runtime;
-import types.temporal.TInterpolation;
+import functions.interpType;
 
 import java.time.OffsetDateTime;
 
@@ -116,7 +116,7 @@ public class N15_TPoint_MakeCoords {
                 false,                              // Not geodetic (projected)
                 true,                               // Lower bound inclusive
                 true,                               // Upper bound inclusive
-                TInterpolation.LINEAR.getValue(),   // Interpolation: 3 = Linear
+                interpType.LINEAR.getValue(),   // Interpolation: 3 = Linear
                 true                                // Normalize
         );
 
@@ -197,7 +197,7 @@ public class N15_TPoint_MakeCoords {
                 false,                              // Not geodetic (projected)
                 true,                               // Lower bound inclusive
                 true,                               // Upper bound inclusive
-                TInterpolation.LINEAR.getValue(),   // Interpolation: 3 = Linear
+                interpType.LINEAR.getValue(),   // Interpolation: 3 = Linear
                 true                                // Normalize
         );
 
@@ -277,7 +277,7 @@ public class N15_TPoint_MakeCoords {
                 true,                               // Geodetic (geographic)
                 true,                               // Lower bound inclusive
                 true,                               // Upper bound inclusive
-                TInterpolation.LINEAR.getValue(),   // Interpolation: 3 = Linear
+                interpType.LINEAR.getValue(),   // Interpolation: 3 = Linear
                 true                                // Normalize
         );
 
