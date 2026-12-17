@@ -1,6 +1,6 @@
 package examples;
 
-import functions.error_handler;
+import functions.MeosErrorHandler;
 import functions.error_handler_fn;
 
 import java.io.*;
@@ -100,7 +100,7 @@ public class N04_AIS_Store {
              * Section 2: Open the input AIS file
              ***************************************************************************/
 
-            error_handler_fn errorHandler = new error_handler();
+            error_handler_fn errorHandler = new MeosErrorHandler();
 
             // Initialize MEOS
             meos_initialize_timezone("UTC");

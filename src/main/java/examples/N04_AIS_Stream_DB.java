@@ -1,11 +1,11 @@
 package examples;
 
-import functions.error_handler;
+import functions.MeosErrorHandler;
 import functions.error_handler_fn;
 import jnr.ffi.Memory;
 import jnr.ffi.Pointer;
 import jnr.ffi.Runtime;
-import types.temporal.TInterpolation;
+import functions.interpType;
 
 import java.io.*;
 import java.sql.*;
@@ -107,11 +107,11 @@ public class N04_AIS_Stream_DB {
         }
 
         return tsequence_make(instArray, keepCount,
-                true, true, TInterpolation.LINEAR.getValue(), true);
+                true, true, interpType.LINEAR.getValue(), true);
     }
 
     public static void main(String[] args) {
-        error_handler_fn errorHandler = new error_handler();
+        error_handler_fn errorHandler = new MeosErrorHandler();
 
         // Initialize MEOS
         meos_initialize_timezone("UTC");
@@ -241,10 +241,10 @@ public class N04_AIS_Stream_DB {
                         Pointer instArray = Memory.allocate(runtime, Long.BYTES);
                         instArray.putPointer(0, inst);
                         trip.trip = tsequence_make(instArray, 1,
-                                true, true, TInterpolation.LINEAR.getValue(), true);
+                                true, true, interpType.LINEAR.getValue(), true);
                     } else {
                         // Append instant to existing sequence (expandable!)
-                        Pointer newSeq = temporal_append_tinstant(trip.trip, inst, TInterpolation.LINEAR.getValue(),
+                        Pointer newSeq = temporal_append_tinstant(trip.trip, inst, interpType.LINEAR.getValue(),
                                 0.0, null, true);
 
                         if (newSeq == null) {

@@ -1,11 +1,11 @@
 package examples;
 
-import functions.error_handler;
+import functions.MeosErrorHandler;
 import functions.error_handler_fn;
 import jnr.ffi.Memory;
 import jnr.ffi.Pointer;
 import jnr.ffi.Runtime;
-import types.temporal.TInterpolation;
+import functions.interpType;
 
 import java.io.*;
 import java.time.OffsetDateTime;
@@ -67,7 +67,7 @@ public class N03_BerlinMOD_Assemble {
     }
 
     public static void main(String[] args) {
-        error_handler_fn errorHandler = new error_handler();
+        error_handler_fn errorHandler = new MeosErrorHandler();
 
         // Get start time
         long startTime = System.currentTimeMillis();
@@ -194,7 +194,7 @@ public class N03_BerlinMOD_Assemble {
                 // Construct a trip
                 Pointer tripInstantsArray = createPointerArray(trip.tripInstants);
                 Pointer tripSeq = tsequence_make(tripInstantsArray, trip.numInstants,
-                        true, true, TInterpolation.LINEAR.getValue(), true);
+                        true, true, interpType.LINEAR.getValue(), true);
 
                 System.out.printf("TripId: %d, Number of input instants: %d, Distance travelled %f%n",
                         trip.tripId, trip.numInstants, tpoint_length(tripSeq, true));

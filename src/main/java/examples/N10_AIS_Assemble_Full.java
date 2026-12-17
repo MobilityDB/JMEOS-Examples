@@ -1,11 +1,11 @@
 package examples;
 
-import functions.error_handler;
+import functions.MeosErrorHandler;
 import functions.error_handler_fn;
 import jnr.ffi.Memory;
 import jnr.ffi.Pointer;
 import jnr.ffi.Runtime;
-import types.temporal.TInterpolation;
+import functions.interpType;
 
 import java.io.*;
 import java.time.LocalDateTime;
@@ -91,7 +91,7 @@ public class N10_AIS_Assemble_Full {
     }
 
     public static void main(String[] args) {
-        error_handler_fn errorHandler = new error_handler();
+        error_handler_fn errorHandler = new MeosErrorHandler();
 
         // Initialize MEOS
         meos_initialize_timezone("UTC");
@@ -200,7 +200,7 @@ public class N10_AIS_Assemble_Full {
                     try {
                         Pointer array = createPointerArray(runtime, trip.tripInstants);
                         Pointer tripSeq = tsequence_make(array, trip.tripInstants.size(),
-                                true, true, TInterpolation.LINEAR.getValue(), true);
+                                true, true, interpType.LINEAR.getValue(), true);
 
                         double distance = tpoint_length(tripSeq, true);
                         System.out.printf(" %15.6f |", distance);
@@ -216,7 +216,7 @@ public class N10_AIS_Assemble_Full {
                     try {
                         Pointer array = createPointerArray(runtime, trip.sogInstants);
                         Pointer sogSeq = tsequence_make(array, trip.sogInstants.size(),
-                                true, true, TInterpolation.LINEAR.getValue(), true);
+                                true, true, interpType.LINEAR.getValue(), true);
 
                         double avgSOG = tnumber_twavg(sogSeq);
                         System.out.printf(" %13.6f |\n", avgSOG);

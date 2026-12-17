@@ -1,12 +1,12 @@
 package examples;
 
-import functions.error_handler;
+import functions.MeosErrorHandler;
 import functions.error_handler_fn;
-import types.basic.tpoint.tgeog.TGeogPointInst;
-import types.basic.tpoint.tgeog.TGeogPointSeq;
-import types.basic.tpoint.tgeog.TGeogPointSeqSet;
 
 import java.sql.SQLException;
+
+import types.TGeogPoint;
+import types.Temporal;
 
 import static functions.GeneratedFunctions.*;
 
@@ -15,7 +15,7 @@ public class N01_Hello_World_Geodetic {
 
     public static void main(String[] args) throws SQLException {
 
-        error_handler_fn errorHandler = new error_handler();
+        error_handler_fn errorHandler = new MeosErrorHandler();
 
         // Initialize meos
         meos_initialize_timezone("UTC");
@@ -32,16 +32,16 @@ public class N01_Hello_World_Geodetic {
                 + "[POINT(3 3)@2000-01-03, POINT(3 3)@2000-01-04]}";
 
 
-        TGeogPointInst inst = new TGeogPointInst(inst_wkt);
-        TGeogPointSeq seq_disc = new TGeogPointSeq(seq_disc_wkt);
-        TGeogPointSeq seq_linear = new TGeogPointSeq(seq_linear_wkt);
-        TGeogPointSeq seq_step = new TGeogPointSeq(seq_step_wkt);
-        TGeogPointSeqSet ss_linear = new TGeogPointSeqSet(ss_linear_wkt);
-        TGeogPointSeqSet ss_step = new TGeogPointSeqSet(ss_step_wkt);
+        Temporal inst = TGeogPoint.in(inst_wkt);
+        Temporal seq_disc = TGeogPoint.in(seq_disc_wkt);
+        Temporal seq_linear = TGeogPoint.in(seq_linear_wkt);
+        Temporal seq_step = TGeogPoint.in(seq_step_wkt);
+        Temporal ss_linear = TGeogPoint.in(ss_linear_wkt);
+        Temporal ss_step = TGeogPoint.in(ss_step_wkt);
 
 
         /* Convert result to MF-JSON */
-        String inst_mfjson = inst.as_mfjson( true, 3, 6, srs);
+        String inst_mfjson = inst.asMFJSON(1, 3, 6, srs);
         System.out.printf("\n" +
                 "--------------------\n" +
                 "| Temporal Instant |\n" +
@@ -50,7 +50,7 @@ public class N01_Hello_World_Geodetic {
                 "----\n%s\n\n" +
                 "MF-JSON:\n" +
                 "--------\n%s\n", inst_wkt, inst_mfjson);
-        String seq_disc_mfjson = seq_disc.as_mfjson( true, 3, 6, srs);
+        String seq_disc_mfjson = seq_disc.asMFJSON(1, 3, 6, srs);
         System.out.printf("\n" +
                 "-------------------------------------------------\n" +
                 "| Temporal Sequence with Discrete Interpolation |\n" +
@@ -59,7 +59,7 @@ public class N01_Hello_World_Geodetic {
                 "----\n%s\n\n" +
                 "MF-JSON:\n" +
                 "--------\n%s\n", seq_disc_wkt, seq_disc_mfjson);
-        String seq_linear_mfjson = seq_linear.as_mfjson( true, 3, 6, srs);
+        String seq_linear_mfjson = seq_linear.asMFJSON(1, 3, 6, srs);
         System.out.printf("\n" +
                 "-----------------------------------------------\n" +
                 "| Temporal Sequence with Linear Interpolation |\n" +
@@ -68,7 +68,7 @@ public class N01_Hello_World_Geodetic {
                 "----\n%s\n\n" +
                 "MF-JSON:\n" +
                 "--------\n%s\n", seq_linear_wkt, seq_linear_mfjson);
-        String seq_step_mfjson = seq_step.as_mfjson( true, 3, 6, srs);
+        String seq_step_mfjson = seq_step.asMFJSON(1, 3, 6, srs);
         System.out.printf("\n" +
                 "--------------------------------------------\n" +
                 "| Temporal Sequence with Step Interpolation |\n" +
@@ -77,7 +77,7 @@ public class N01_Hello_World_Geodetic {
                 "----\n%s\n\n" +
                 "MF-JSON:\n" +
                 "--------\n%s\n", seq_step_wkt, seq_step_mfjson);
-        String ss_linear_mfjson = ss_linear.as_mfjson( true, 3, 6, srs);
+        String ss_linear_mfjson = ss_linear.asMFJSON(1, 3, 6, srs);
         System.out.printf("\n" +
                 "---------------------------------------------------\n" +
                 "| Temporal Sequence Set with Linear Interpolation |\n" +
@@ -86,7 +86,7 @@ public class N01_Hello_World_Geodetic {
                 "----\n%s\n\n" +
                 "MF-JSON:\n" +
                 "--------\n%s\n", ss_linear_wkt, ss_linear_mfjson);
-        String ss_step_mfjson = ss_step.as_mfjson( true, 3, 6, srs);
+        String ss_step_mfjson = ss_step.asMFJSON(1, 3, 6, srs);
         System.out.printf("\n" +
                 "------------------------------------------------\n" +
                 "| Temporal Sequence Set with Step Interpolation |\n" +
