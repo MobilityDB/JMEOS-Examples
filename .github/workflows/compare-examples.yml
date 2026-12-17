@@ -69,6 +69,10 @@ jobs:
           cp /usr/local/lib/libmeos.so jmeos-core/src/
           mvn -B -q clean install -DskipTests
 
+      # pom.xml depends on the org.jmeos:jmeos-core the step above installs, with its dependencies
+      - name: Build the examples with Maven
+        run: mvn -B -q clean compile
+
       - name: The examples print what the C programs they port print
         env:
           PKG_CONFIG_PATH: /usr/local/lib/pkgconfig
