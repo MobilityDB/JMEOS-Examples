@@ -923,7 +923,7 @@ On Linux, replace `host.docker.internal` with the container's IP or use a Docker
 1. Connect to MobilityDB and fetch one ship's trip: `SELECT trip::text FROM AISTrips WHERE MMSI = ?`
 2. Parse with `tgeogpoint_in(wkt)` → MEOS `Temporal*` pointer
 3. Decompose into instants with `temporal_instants(ptr, countPtr)`
-4. For each instant: extract timestamp via `temporal_start_timestamptz` and coordinates via `temporal_start_value`
+4. For each instant: extract timestamp via `temporal_start_timestamptz` and coordinates via `tgeo_start_value`
 5. Compute optimal view (same adaptive zoom as N19)
 6. Render video frame by frame (same trail + red dot as N19)
 7. Display real timestamp in the bottom-right overlay
@@ -933,8 +933,8 @@ On Linux, replace `host.docker.internal` with the container's IP or use a Docker
 Pointer tempPtr = tgeogpoint_in(wkt);                          // parse trip WKT
 Pointer instants = temporal_instants(tempPtr, countPtr);       // decompose to instants
 OffsetDateTime t = temporal_start_timestamptz(instantPtr);     // extract timestamp
-Pointer geo     = temporal_start_value(instantPtr);            // extract geometry
-Point  point    = ConversionUtils.gserialized_to_shapely_point(geo, 15);
+Pointer geo     = tgeo_start_value(instantPtr);                // extract geometry
+Point  point    = (Point) MeosConvert.toGeometry(geo, 15);
 ```
 
 **Use cases**:
