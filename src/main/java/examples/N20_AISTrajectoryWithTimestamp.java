@@ -19,7 +19,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-import utils.ConversionUtils;
+import functions.MeosConvert;
 import static functions.GeneratedFunctions.*;
 
 public class N20_AISTrajectoryWithTimestamp {
@@ -132,8 +132,8 @@ public class N20_AISTrajectoryWithTimestamp {
                 // Extract geographic value
                 Pointer geoPtr = tgeo_start_value(instantPtr);
 
-                // Convert GSERIALIZED to JTS Point
-                Point point = ConversionUtils.gserialized_to_shapely_point(geoPtr, 15);
+                // Read the MEOS geography as a JTS Point
+                Point point = (Point) MeosConvert.toGeometry(geoPtr, 15);
 
                 // Extract lat/lon with getters
                 double lat = point.getY();  // Latitude
