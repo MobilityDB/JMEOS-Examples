@@ -1,7 +1,7 @@
 # JMEOS — Jupyter Notebooks Guide
 
-This guide covers how to use the two existing notebooks
-(`Jupyter_AIS.ipynb` and `Jupyter_BerlinMod_Brussels.ipynb`)
+This guide covers how to use the three existing notebooks
+(`Getting_Started.ipynb`, `Jupyter_AIS.ipynb` and `Jupyter_BerlinMod_Brussels.ipynb`)
 and how to create new ones from scratch.
 
 ---
@@ -14,6 +14,7 @@ and how to create new ones from scratch.
 4. [Notebook: BerlinMod Brussels](#4-notebook-berlinmod-brussels)
 5. [Creating a new notebook](#5-creating-a-new-notebook)
 6. [Common pitfalls and solutions](#6-common-pitfalls-and-solutions)
+7. [Notebook: getting started](#7-notebook-getting-started)
 
 ---
 
@@ -45,12 +46,12 @@ pip3 install jupyterlab --break-system-packages
 
 ```bash
 cd /tmp
-wget https://github.com/padreati/rapaio-jupyter-kernel/releases/download/2.1.0/rapaio-jupyter-kernel-2.1.0.jar
-java -jar rapaio-jupyter-kernel-2.1.0.jar -i -auto
-jupyter kernelspec list   # should show "rapaio-java"
+wget https://github.com/padreati/rapaio-jupyter-kernel/releases/download/4.0.0/rapaio-jupyter-kernel-4.0.0.jar
+java -jar rapaio-jupyter-kernel-4.0.0.jar -i -auto
+jupyter kernelspec list   # should show "rapaio-jupyter-kernel"
 ```
 
-> Use version **2.1.0** (compiled for Java 22). Newer versions require Java 23+.
+> Version **4.0.0** runs on Java 17 and above.
 
 ### Compiling libmeos.so (inside the jupyter container)
 
@@ -383,3 +384,17 @@ System.out.println("MEOS initialised");
 | RTree overhead > savings | RTree slower than brute force | Expected with low N; RTree wins at larger N   |
 | State lost after error | Variables undefined in later cells | Run > Run All Cells to restore full JShell session         |
 | `geom_intersects2d` always false | Exact check never confirms matches | Check that both geometries share the same SRID             |
+
+---
+
+## 7. Notebook: getting started
+
+**File:** `Getting_Started.ipynb`
+
+Reads a moving point, computes its length and its speed, draws it coloured by its speed, moves it in
+time and clips it to a polygon. It calls the classes of JMEOS, which find `libmeos.so` in the
+directories of `LD_LIBRARY_PATH`, set before Jupyter starts:
+
+```bash
+export LD_LIBRARY_PATH=/workspace/src
+```

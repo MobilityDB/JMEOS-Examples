@@ -101,3 +101,28 @@ jobs:
           PKG_CONFIG_PATH: /usr/local/lib/pkgconfig
           LD_LIBRARY_PATH: /usr/local/lib
         run: tools/compare-examples.sh "${{ steps.provision.outputs.mobilitydb-src }}" _jmeos/jar/JMEOS-fat.jar "$CONNINFO"
+
+      # The figures are drawn and not compared: their bytes follow the version of Java. The path of
+      # the JAR, which the kernel prints, is the one of the runner.
+      - name: The getting-started notebook prints what it holds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LD_LIBRARY_PATH: /usr/local/lib
+        run: |
+          python3 -m venv "$RUNNER_TEMP/jupyter"
+          PATH="$RUNNER_TEMP/jupyter/bin:$PATH"
+          pip install jupyter-client nbconvert
+          kernel=rapaio-jupyter-kernel-4.0.0.jar
+          gh release download 4.0.0 --repo padreati/rapaio-jupyter-kernel --pattern "$kernel" --dir "$RUNNER_TEMP"
+          java -jar "$RUNNER_TEMP/$kernel" -i -auto
+          cp _jmeos/jar/JMEOS-fat.jar src/jar/JMEOS-fat.jar
+          notebook=src/main/java/examples/Getting_Started.ipynb
+          jupyter nbconvert --to notebook --execute --output-dir "$RUNNER_TEMP" "$notebook"
+          printed() {
+            jq -r '.cells[].outputs[]? | select(.name == "stdout") | .text | if type == "array" then add else . end' "$1" |
+              grep -v "to classpath"
+          }
+          printed "$notebook" > "$RUNNER_TEMP/held.txt"
+          printed "$RUNNER_TEMP/Getting_Started.ipynb" > "$RUNNER_TEMP/printed.txt"
+          test -s "$RUNNER_TEMP/held.txt"
+          diff "$RUNNER_TEMP/held.txt" "$RUNNER_TEMP/printed.txt"
