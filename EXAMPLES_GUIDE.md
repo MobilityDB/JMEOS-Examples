@@ -215,21 +215,23 @@ docker run --name postgres-mobilitydb \
   -e POSTGRES_PASSWORD=postgres \
   -p 5432:5432 \
   -d mobilitydb/mobilitydb
+
+# Create the MobilityDB extension in its database
+docker exec postgres-mobilitydb psql -U postgres -c "CREATE EXTENSION IF NOT EXISTS mobilitydb CASCADE"
 ```
 
 ```bash
-mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N04_AIS_Store"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N04_AIS_Store" \
+  -Dexec.args="host=host.docker.internal port=5432 user=postgres password=postgres dbname=postgres"
 ```
 
-**Note**: as explained in the source file and in the "Troubleshooting"
-section below, you may have to modify the JDBC URL in the program if
-you are using Linux
+**Note**: the argument is the connection string of the database. On Linux its host differs, as the
+"Troubleshooting" section below states.
 
 **Process**:
 1. Connect to PostgreSQL
-2. Create PostGIS and MobilityDB extensions
-3. Create table `AISInstants(MMSI, location, SOG)`
-4. Bulk insert temporal data (batches of 20)
+2. Create table `AISInstants(MMSI, location, SOG)`
+3. Bulk insert temporal data (batches of 20)
 
 **Key Concepts**:
 - JDBC connection
@@ -246,7 +248,8 @@ Processes large AIS datasets by streaming to database instead of holding
 everything in memory.
 
 ```bash
-mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N04_AIS_Stream_DB"
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N04_AIS_Stream_DB" \
+  -Dexec.args="host=host.docker.internal port=5432 user=postgres password=postgres dbname=postgres"
 ```
 
 **Architecture**: Expandable Sequences (FAITHFUL to C)
@@ -917,7 +920,7 @@ mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.N20_AISTra
 jdbc:postgresql://host.docker.internal:5432/postgres?user=postgres&password=postgres
 ```
 On Linux, replace `host.docker.internal` with the container's IP or use a Docker network
-(see the Troubleshooting section in this guide or the comments in the N04_AIS_Store program).
+(see the Troubleshooting section in this guide).
 
 **Structure**
 1. Connect to MobilityDB and fetch one ship's trip: `SELECT trip::text FROM AISTrips WHERE MMSI = ?`
@@ -1153,8 +1156,8 @@ docker run -it --name jmeos-examples \
   -v absolute/path/to/JMEOS-examples:/usr/local/jmeos-examples \
   jmeos-examples:latest /bin/bash
 
-# Update JDBC URL in code to:
-# jdbc:postgresql://postgres-mobilitydb:5432/postgres?user=postgres&password=postgres
+# Give the programs that store their data in a database the connection string
+# "host=postgres-mobilitydb port=5432 user=postgres password=postgres dbname=postgres"
 ```
 
 

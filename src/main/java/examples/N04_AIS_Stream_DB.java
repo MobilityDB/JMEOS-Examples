@@ -32,9 +32,8 @@ import static functions.GeneratedFunctions.*;
  * This version is FAITHFUL to the C implementation using expandable sequences,
  * unlike earlier versions that used ArrayList accumulation.
  *
- * SETUP: Use mobilitydb/mobilitydb Docker image
- * docker run --name postgres-mobilitydb -e POSTGRES_PASSWORD=postgres \
- *   -p 5432:5432 -d mobilitydb/mobilitydb
+ * The argument is the connection string of a database with the MobilityDB extension, in the
+ * form the C program takes, such as "host=localhost user=postgres dbname=test".
  */
 public class N04_AIS_Stream_DB {
 
@@ -110,7 +109,7 @@ public class N04_AIS_Stream_DB {
                 true, true, interpType.LINEAR.getValue(), true);
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws SQLException, IOException {
         error_handler_fn errorHandler = new MeosErrorHandler();
 
         // Initialize MEOS
@@ -120,10 +119,6 @@ public class N04_AIS_Stream_DB {
         // Get start time
         long startTime = System.currentTimeMillis();
 
-        // Database connection
-        String jdbcUrl = "jdbc:postgresql://host.docker.internal:5432/postgres?user=postgres&password=postgres";
-
-        Connection conn = null;
         int noRecords = 0;
         int noNulls = 0;
         int noWrites = 0;
@@ -134,19 +129,10 @@ public class N04_AIS_Stream_DB {
 
         Runtime runtime = Runtime.getSystemRuntime();
 
-        try {
+        try (Connection conn = Database.connect(args)) {
             /***************************************************************************
-             * Section 1: Connection to the database
+             * Section 1: Create the table
              ***************************************************************************/
-
-            System.out.println("Connecting to database...");
-            conn = DriverManager.getConnection(jdbcUrl);
-            executeSQL(conn, "SET search_path = ''");
-            System.out.println("Connected successfully!");
-
-            // Create extensions if needed
-            executeSQL(conn, "CREATE EXTENSION IF NOT EXISTS postgis");
-            executeSQL(conn, "CREATE EXTENSION IF NOT EXISTS mobilitydb");
 
             // Create the table
             System.out.println("Creating the table AISTrips in the database");
@@ -269,32 +255,13 @@ public class N04_AIS_Stream_DB {
             System.out.printf("%d writes to the database%n", noWrites);
 
             // Query the results
-            try (Statement stmt = conn.createStatement();
-                 ResultSet rs = stmt.executeQuery(
-                         "SELECT MMSI, public.numInstants(trip) FROM public.AISTrips ORDER BY MMSI")) {
-
-                System.out.println("\nResult of the query:\n");
+            String query = "SELECT MMSI, public.numInstants(trip) FROM public.AISTrips;";
+            try (Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(query)) {
+                System.out.printf("Result of the query '%s'%n%n", query);
                 System.out.println("   mmsi    | numinstants");
                 System.out.println("-----------+-------------");
-
                 while (rs.next()) {
-                    System.out.printf(" %9d | %11d%n",
-                            rs.getInt(1), rs.getInt(2));
-                }
-            }
-
-        } catch (SQLException e) {
-            System.err.println("Database error: " + e.getMessage());
-            e.printStackTrace();
-        } catch (IOException e) {
-            System.err.println("Error reading input file: " + e.getMessage());
-            e.printStackTrace();
-        } finally {
-            if (conn != null) {
-                try {
-                    conn.close();
-                } catch (SQLException e) {
-                    e.printStackTrace();
+                    System.out.printf(" %s |     %s%n", rs.getString(1), rs.getString(2));
                 }
             }
         }
@@ -302,7 +269,7 @@ public class N04_AIS_Stream_DB {
         // Calculate elapsed time
         long endTime = System.currentTimeMillis();
         double timeTaken = (endTime - startTime) / 1000.0;
-        System.out.printf("The program took %.3f seconds to execute%n", timeTaken);
+        System.out.printf("The program took %f seconds to execute%n", timeTaken);
 
         // Finalize MEOS
         meos_finalize();

@@ -13,27 +13,8 @@ import static functions.GeneratedFunctions.*;
  * A simple program that reads AIS data from a CSV file, converts them
  * into temporal values, and stores them in MobilityDB using JDBC.
  *
- * SETUP INSTRUCTIONS:
- *
- * 1. Add PostgreSQL JDBC driver to pom.xml (if running in another project):
- *    <dependency>
- *        <groupId>org.postgresql</groupId>
- *        <artifactId>postgresql</artifactId>
- *        <version>42.7.1</version>
- *    </dependency>
- *
- * 2. Install PostgreSQL with PostGIS (Docker recommended):
- *    docker run --name postgres-mobilitydb \
- *      -e POSTGRES_PASSWORD=postgres \
- *      -p 5432:5432 \
- *      -d mobilitydb/mobilitydb
- *
- *      If you're on Linux, take a look at the line n°77 before running the program
- *
- * 3. Run the program - it will automatically create MobilityDB extensions and tables
- *      If you're running JMEOS in a docker container:
- *          docker exec -it container_name /bin/bash
- *          mvn exec:java -Dexec.mainClass="examples.AIS_Store"
+ * The argument is the connection string of a database with the MobilityDB extension, in the
+ * form the C program takes, such as "host=localhost user=postgres dbname=test".
  */
 public class N04_AIS_Store {
 
@@ -59,45 +40,16 @@ public class N04_AIS_Store {
         }
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws SQLException, IOException {
         // Get start time
         long startTime = System.currentTimeMillis();
 
-        // Database connection parameters
-        /*
-        The parameters at line 87 should work on Windows/Mac
-
-        On Linux you might have to create a docker network first
-            - docker network create mobilitydb-network
-            - docker run --name postgres-mobilitydb \
-                --network mobilitydb-network \
-                -e POSTGRES_PASSWORD=postgres \
-                -p 5432:5432 \
-                -d mobilitydb/mobilitydb
-            - use the following url instead:
-                jdbc:postgresql://postgres-mobilitydb:5432/postgres?user=postgres&password=postgres
-        */
-        String jdbcUrl = "jdbc:postgresql://host.docker.internal:5432/postgres?user=postgres&password=postgres";
-
-        Connection conn = null;
         int noRecords = 0;
         int noNulls = 0;
 
-        try {
+        try (Connection conn = Database.connect(args)) {
             /***************************************************************************
-             * Section 1: Connection to the database
-             ***************************************************************************/
-
-            System.out.println("Connecting to database...");
-            conn = DriverManager.getConnection(jdbcUrl);
-
-            // Set always-secure search path, so malicious users can't take control.
-            executeSQL(conn, "SET search_path = ''");
-
-            System.out.println("Connected successfully!");
-
-            /***************************************************************************
-             * Section 2: Open the input AIS file
+             * Section 1: Initialize MEOS and open the input AIS file
              ***************************************************************************/
 
             error_handler_fn errorHandler = new MeosErrorHandler();
@@ -110,15 +62,9 @@ public class N04_AIS_Store {
                     new FileReader("data/ais_instants.csv"));
 
             /***************************************************************************
-             * Section 3: Read input file line by line and save each observation as a
+             * Section 2: Read input file line by line and save each observation as a
              * temporal point in MobilityDB
              ***************************************************************************/
-
-            // Create extensions if they don't exist
-            System.out.println("Creating PostGIS and MobilityDB extensions if needed...");
-            executeSQL(conn, "CREATE EXTENSION IF NOT EXISTS postgis");
-            executeSQL(conn, "CREATE EXTENSION IF NOT EXISTS mobilitydb");
-            System.out.println("Extensions ready!");
 
             // Create the table that will hold the data
             System.out.println("Creating the table in the database");
@@ -222,31 +168,6 @@ public class N04_AIS_Store {
 
             // Commit the transaction
             conn.commit();
-
-            System.out.println("Data successfully stored in MobilityDB!");
-
-        } catch (SQLException e) {
-            System.err.println("Database error: " + e.getMessage());
-            e.printStackTrace();
-            if (conn != null) {
-                try {
-                    conn.rollback();
-                } catch (SQLException ex) {
-                    ex.printStackTrace();
-                }
-            }
-        } catch (IOException e) {
-            System.err.println("Error reading input file: " + e.getMessage());
-            e.printStackTrace();
-        } finally {
-            // Close the database connection
-            if (conn != null) {
-                try {
-                    conn.close();
-                } catch (SQLException e) {
-                    e.printStackTrace();
-                }
-            }
         }
 
         // Calculate the elapsed time
