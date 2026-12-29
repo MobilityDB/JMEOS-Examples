@@ -66,6 +66,7 @@ public class N09_BerlinMOD_Aggregate {
             // Time granularity: 1 hour
             Pointer interval = interval_in("1 hour", -1);
             OffsetDateTime origin = timestamptz_in("2020-06-01", -1);
+            Pointer zone = cstring_to_text("UTC");
 
 
             // Read and aggregate trips
@@ -103,7 +104,7 @@ public class N09_BerlinMOD_Aggregate {
                     Pointer tempTime = temporal_time(rec.trip);
 
                     // Apply time precision (group by hour)
-                    Pointer ps = tstzspanset_tprecision(tempTime, interval, origin);
+                    Pointer ps = tstzspanset_tprecision(tempTime, interval, origin, zone);
 
                     // Aggregate the temporal count
                     state = tstzspanset_tcount_transfn(state, ps);

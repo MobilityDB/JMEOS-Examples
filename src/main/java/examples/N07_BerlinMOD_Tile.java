@@ -90,11 +90,12 @@ public class N07_BerlinMOD_Tile {
             Pointer speedExtent = tbox_in("TBox XT([0, 35),[2020-06-01, 2020-06-05))");
             Pointer duration = interval_in("1 day", -1);
             OffsetDateTime torigin = timestamptz_in("2020-06-01", -1);
+            Pointer zone = cstring_to_text("UTC");
 
             // Use same runtime for second pointer allocation
             Pointer noSpeedTilesPtr = Memory.allocate(runtime, Integer.BYTES);
             Pointer speedTiles = tfloatbox_value_time_tiles(speedExtent, 10.0,
-                    duration, 0.0, torigin, true, noSpeedTilesPtr);
+                    duration, 0.0, torigin, true, zone, noSpeedTilesPtr);
             int noSpeedTiles = noSpeedTilesPtr.getInt(0);
 
 
