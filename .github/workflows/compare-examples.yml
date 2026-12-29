@@ -22,6 +22,26 @@ jobs:
   compare:
     runs-on: ubuntu-latest
 
+    # The database of the programs that store their data in one, MobilityDB master as its image
+    # carries it. The port is not 5432, which the PostgreSQL provision-meos installs may take.
+    services:
+      mobilitydb:
+        image: mobilitydb/mobilitydb:18-3.7-master
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: examples
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -h localhost -U postgres -d examples"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+
+    env:
+      CONNINFO: host=localhost port=55432 user=postgres password=postgres dbname=examples
+
     steps:
       - name: Name git's default branch
         run: git config --global init.defaultBranch main
@@ -73,8 +93,11 @@ jobs:
       - name: Build the examples with Maven
         run: mvn -B -q clean compile
 
+      - name: Create the MobilityDB extension
+        run: psql "$CONNINFO" -c "CREATE EXTENSION IF NOT EXISTS mobilitydb CASCADE"
+
       - name: The examples print what the C programs they port print
         env:
           PKG_CONFIG_PATH: /usr/local/lib/pkgconfig
           LD_LIBRARY_PATH: /usr/local/lib
-        run: tools/compare-examples.sh "${{ steps.provision.outputs.mobilitydb-src }}" _jmeos/jar/JMEOS-fat.jar
+        run: tools/compare-examples.sh "${{ steps.provision.outputs.mobilitydb-src }}" _jmeos/jar/JMEOS-fat.jar "$CONNINFO"
