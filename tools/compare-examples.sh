@@ -26,6 +26,9 @@ pairs=(
   "07_berlinmod_tile.c N07_BerlinMOD_Tile"
   "08_berlinmod_simplify.c N08_BerlinMOD_Simplify"
   "09_berlinmod_aggregate.c N09_BerlinMOD_Aggregate"
+  "ais_transform.c AIS_Transform"
+  "floatspanset_agg.c FloatSpanSet_Agg"
+  "geo_inout.c Geo_InOut"
 )
 
 failed=0

@@ -944,6 +944,52 @@ Point  point    = (Point) MeosConvert.toGeometry(geo, 15);
 
 ---
 
+#### 26. `AIS_Transform` - Transform a Trip
+**Concepts**: Coordinate reference systems, temporal points
+
+Transforms a few points of an AIS trip from SRID 4326 to SRID 25832.
+
+```bash
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.AIS_Transform"
+```
+
+**Key Functions**:
+- `tspatial_transform()` - Transform a temporal point to another SRID
+- `tspatial_as_ewkt()` - Write a temporal point with its SRID
+
+---
+
+#### 27. `FloatSpanSet_Agg` - Union of Span Sets
+**Concepts**: Aggregate functions, span sets, grouping
+
+Reads the float span sets of `data/floatspanset.csv` and computes their union in ten groups.
+
+```bash
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.FloatSpanSet_Agg"
+```
+
+**Key Functions**:
+- `spanset_union_transfn()` - Add a span set to the state of a group
+- `spanset_union_finalfn()` - Compute the span set of a group from its state
+
+---
+
+#### 28. `Geo_InOut` - Formats of a Geometry
+**Concepts**: Input and output of geometries
+
+Writes a point, a line and a polygon as WKT, GeoJSON and HexEWKB, and reads each back.
+
+```bash
+mvn -f /usr/local/jmeos-examples exec:java -Dexec.mainClass="examples.Geo_InOut"
+```
+
+**Key Functions**:
+- `geo_as_text()` and `geo_from_text()` - WKT
+- `geo_as_geojson()` and `geo_from_geojson()` - GeoJSON
+- `geo_as_hexewkb()` and `geom_from_hexewkb()` - HexEWKB
+
+---
+
 
 ## Data Files
 
