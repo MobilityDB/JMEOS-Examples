@@ -5,7 +5,6 @@ import jnr.ffi.Memory;
 import jnr.ffi.Runtime;
 import functions.interpType;
 
-import java.time.OffsetDateTime;
 
 import static functions.GeneratedFunctions.*;
 
@@ -30,24 +29,13 @@ import static functions.GeneratedFunctions.*;
  */
 public class N15_TPoint_MakeCoords {
 
-    // PostgreSQL epoch: 2000-01-01 00:00:00 UTC
-    private static final long POSTGRES_EPOCH_MICROSECONDS = 946684800000000L;
-
     /**
      * Parse timestamp string to a TimestampTz (microseconds since 2000-01-01)
      *
      * tpointseq_make_coords() takes its times as TimestampTz values
      */
     private static long parseTimestamp(String timeStr) {
-        // Parse string to OffsetDateTime
-        OffsetDateTime odt = timestamptz_in(timeStr, -1);
-
-        // Convert to Java Instant
-        java.time.Instant instant = odt.toInstant();
-
-        // Microseconds since the Unix epoch, shifted to the PostgreSQL epoch
-        long unixMicros = instant.getEpochSecond() * 1_000_000L + instant.getNano() / 1_000;
-        return unixMicros - POSTGRES_EPOCH_MICROSECONDS;
+        return timestamptz_in(timeStr, -1);
     }
 
 

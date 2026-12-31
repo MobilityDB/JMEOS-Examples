@@ -1,5 +1,6 @@
 package examples;
 
+import functions.MeosConvert;
 import functions.MeosErrorHandler;
 import functions.error_handler_fn;
 import jnr.ffi.Memory;
@@ -57,7 +58,7 @@ public class N11_AIS_Expand_Full {
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
     static class AISRecord {
-        OffsetDateTime T;
+        Long T;
         long MMSI;
         double Latitude;
         double Longitude;
@@ -71,8 +72,8 @@ public class N11_AIS_Expand_Full {
         int noSOGInstants;                  /* Number of SOG instants */
         Pointer trip;                       /* Expandable trip sequence */
         Pointer sog;                        /* Expandable SOG sequence */
-        OffsetDateTime lastTripTimestamp;   /* Last trip timestamp (duplicate detection) */
-        OffsetDateTime lastSOGTimestamp;    /* Last SOG timestamp (duplicate detection) */
+        Long lastTripTimestamp;   /* Last trip timestamp (duplicate detection) */
+        Long lastSOGTimestamp;    /* Last SOG timestamp (duplicate detection) */
 
         TripRecord(long mmsi) {
             this.MMSI = mmsi;
@@ -87,12 +88,12 @@ public class N11_AIS_Expand_Full {
     }
 
     /**
-     * Parse European date format (DD/MM/YYYY HH:MM:SS) to OffsetDateTime in UTC
+     * Parse European date format (DD/MM/YYYY HH:MM:SS) in UTC to the TimestampTz of MEOS
      */
-    private static OffsetDateTime parseEuropeanDateTime(String dateStr) {
+    private static Long parseEuropeanDateTime(String dateStr) {
         try {
             LocalDateTime localDateTime = LocalDateTime.parse(dateStr.trim(), EUROPEAN_DATETIME_FORMATTER);
-            return OffsetDateTime.of(localDateTime, ZoneOffset.UTC);
+            return MeosConvert.toTimestampTz(OffsetDateTime.of(localDateTime, ZoneOffset.UTC));
         } catch (Exception e) {
             return null;
         }

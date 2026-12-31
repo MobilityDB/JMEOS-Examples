@@ -7,7 +7,6 @@ import jnr.ffi.Pointer;
 import jnr.ffi.Runtime;
 
 import java.io.*;
-import java.time.OffsetDateTime;
 
 import static functions.GeneratedFunctions.*;
 
@@ -65,7 +64,7 @@ public class N09_BerlinMOD_Aggregate {
 
             // Time granularity: 1 hour
             Pointer interval = interval_in("1 hour", -1);
-            OffsetDateTime origin = timestamptz_in("2020-06-01", -1);
+            long origin = timestamptz_in("2020-06-01", -1);
             Pointer zone = cstring_to_text("UTC");
 
 

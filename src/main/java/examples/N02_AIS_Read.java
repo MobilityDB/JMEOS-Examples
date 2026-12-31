@@ -7,7 +7,6 @@ import jnr.ffi.Pointer;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.time.OffsetDateTime;
 
 import static functions.GeneratedFunctions.*;
 
@@ -25,7 +24,7 @@ import static functions.GeneratedFunctions.*;
 public class N02_AIS_Read {
 
     static class AISRecord {
-        OffsetDateTime T;
+        long T;
         long MMSI;
         double Latitude;
         double Longitude;

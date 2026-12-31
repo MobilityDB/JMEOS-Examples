@@ -8,7 +8,6 @@ import jnr.ffi.Runtime;
 import functions.interpType;
 
 import java.io.*;
-import java.time.OffsetDateTime;
 import java.util.*;
 
 import static functions.GeneratedFunctions.*;
@@ -41,7 +40,7 @@ public class N04_AIS_Stream_File {
     static final int MAX_TRIPS = 5;
 
     static class AISRecord {
-        OffsetDateTime T;
+        long T;
         long MMSI;
         double Latitude;
         double Longitude;
