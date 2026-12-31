@@ -8,7 +8,6 @@ import jnr.ffi.Runtime;
 import functions.interpType;
 
 import java.io.*;
-import java.time.OffsetDateTime;
 import java.util.*;
 
 import static functions.GeneratedFunctions.*;
@@ -129,7 +128,7 @@ public class N03_BerlinMOD_Assemble {
                     Pointer point = geom_in(pointStr, -1);
 
                     // Transform the string representing the timestamp into a timestamp value
-                    OffsetDateTime t = timestamptz_in(timestampStr, -1);
+                    long t = timestamptz_in(timestampStr, -1);
 
                     // Create the instant
                     Pointer inst = tpointinst_make(point, t);

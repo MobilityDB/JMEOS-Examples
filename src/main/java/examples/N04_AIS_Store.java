@@ -5,7 +5,6 @@ import functions.error_handler_fn;
 
 import java.io.*;
 import java.sql.*;
-import java.time.OffsetDateTime;
 
 import static functions.GeneratedFunctions.*;
 
@@ -24,7 +23,7 @@ public class N04_AIS_Store {
     static final int NO_BULK_INSERT = 20;
 
     static class AISRecord {
-        OffsetDateTime T;
+        long T;
         long MMSI;
         double Latitude;
         double Longitude;

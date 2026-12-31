@@ -5,7 +5,6 @@ import functions.error_handler_fn;
 import jnr.ffi.Pointer;
 
 import java.io.*;
-import java.time.OffsetDateTime;
 import java.util.*;
 
 import static functions.GeneratedFunctions.*;
@@ -33,11 +32,11 @@ public class N05_BerlinMOD_Disassemble {
         int day;
         int seq;
         String geom;
-        OffsetDateTime timestamp;
+        long timestamp;
 
         @Override
         public int compareTo(InstantRecord other) {
-            return this.timestamp.compareTo(other.timestamp);
+            return Long.compare(this.timestamp, other.timestamp);
         }
     }
 

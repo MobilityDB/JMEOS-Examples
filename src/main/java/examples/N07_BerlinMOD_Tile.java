@@ -7,7 +7,6 @@ import jnr.ffi.Pointer;
 import jnr.ffi.Runtime;
 
 import java.io.*;
-import java.time.OffsetDateTime;
 
 import static functions.GeneratedFunctions.*;
 
@@ -89,7 +88,7 @@ public class N07_BerlinMOD_Tile {
             // Speed range: [0, 35) km/h, Time range: [2020-06-01, 2020-06-05)
             Pointer speedExtent = tbox_in("TBox XT([0, 35),[2020-06-01, 2020-06-05))");
             Pointer duration = interval_in("1 day", -1);
-            OffsetDateTime torigin = timestamptz_in("2020-06-01", -1);
+            long torigin = timestamptz_in("2020-06-01", -1);
             Pointer zone = cstring_to_text("UTC");
 
             // Use same runtime for second pointer allocation

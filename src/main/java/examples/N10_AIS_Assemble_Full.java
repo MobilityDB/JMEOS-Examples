@@ -1,5 +1,6 @@
 package examples;
 
+import functions.MeosConvert;
 import functions.MeosErrorHandler;
 import functions.error_handler_fn;
 import jnr.ffi.Memory;
@@ -53,19 +54,19 @@ public class N10_AIS_Assemble_Full {
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
     /**
-     * Parse European date format (DD/MM/YYYY HH:MM:SS) to OffsetDateTime in UTC
+     * Parse European date format (DD/MM/YYYY HH:MM:SS) in UTC to the TimestampTz of MEOS
      */
-    private static OffsetDateTime parseEuropeanDateTime(String dateStr) {
+    private static Long parseEuropeanDateTime(String dateStr) {
         try {
             LocalDateTime localDateTime = LocalDateTime.parse(dateStr.trim(), EUROPEAN_DATETIME_FORMATTER);
-            return OffsetDateTime.of(localDateTime, ZoneOffset.UTC);
+            return MeosConvert.toTimestampTz(OffsetDateTime.of(localDateTime, ZoneOffset.UTC));
         } catch (Exception e) {
             return null;
         }
     }
 
     static class AISRecord {
-        OffsetDateTime T;
+        Long T;
         long MMSI;
         double Latitude;
         double Longitude;
@@ -77,8 +78,8 @@ public class N10_AIS_Assemble_Full {
         int noRecords;                      /* Number of input records */
         List<Pointer> tripInstants;         /* Trip instants (geographic points) */
         List<Pointer> sogInstants;          /* SOG instants (speed over ground) */
-        OffsetDateTime lastTripTimestamp;   /* Last timestamp for trip (duplicate detection) */
-        OffsetDateTime lastSOGTimestamp;    /* Last timestamp for SOG (duplicate detection) */
+        Long lastTripTimestamp;   /* Last timestamp for trip (duplicate detection) */
+        Long lastSOGTimestamp;    /* Last timestamp for SOG (duplicate detection) */
 
         TripRecord(long mmsi) {
             this.MMSI = mmsi;

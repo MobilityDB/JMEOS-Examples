@@ -126,8 +126,8 @@ public class N20_AISTrajectoryWithTimestamp {
                 Pointer instantPtr = instantsArray.getPointer((long) i * Long.BYTES);
 
                 // Extract timestamp
-                // Use temporal_start_timestamptz which directly returns OffsetDateTime
-                OffsetDateTime timestamp = temporal_start_timestamptz(instantPtr);
+                // temporal_start_timestamptz answers the TimestampTz of MEOS, which MeosConvert casts
+                OffsetDateTime timestamp = MeosConvert.toOffsetDateTime(temporal_start_timestamptz(instantPtr));
 
                 // Extract geographic value
                 Pointer geoPtr = tgeo_start_value(instantPtr);
