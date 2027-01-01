@@ -32,12 +32,12 @@ public class N01_Hello_World_Geodetic {
                 + "[POINT(3 3)@2000-01-03, POINT(3 3)@2000-01-04]}";
 
 
-        Temporal inst = TGeogPoint.in(inst_wkt);
-        Temporal seq_disc = TGeogPoint.in(seq_disc_wkt);
-        Temporal seq_linear = TGeogPoint.in(seq_linear_wkt);
-        Temporal seq_step = TGeogPoint.in(seq_step_wkt);
-        Temporal ss_linear = TGeogPoint.in(ss_linear_wkt);
-        Temporal ss_step = TGeogPoint.in(ss_step_wkt);
+        Temporal inst = TGeogPoint.fromText(inst_wkt);
+        Temporal seq_disc = TGeogPoint.fromText(seq_disc_wkt);
+        Temporal seq_linear = TGeogPoint.fromText(seq_linear_wkt);
+        Temporal seq_step = TGeogPoint.fromText(seq_step_wkt);
+        Temporal ss_linear = TGeogPoint.fromText(ss_linear_wkt);
+        Temporal ss_step = TGeogPoint.fromText(ss_step_wkt);
 
 
         /* Convert result to MF-JSON */

@@ -31,12 +31,12 @@ public class N01_Hello_World {
                 + "[POINT(3 3)@2000-01-03, POINT(3 3)@2000-01-04]}";
 
 
-        Temporal inst = TGeomPoint.in(inst_wkt);
-        Temporal seq_disc = TGeomPoint.in(seq_disc_wkt);
-        Temporal seq_linear = TGeomPoint.in(seq_linear_wkt);
-        Temporal seq_step = TGeomPoint.in(seq_step_wkt);
-        Temporal ss_linear = TGeomPoint.in(ss_linear_wkt);
-        Temporal ss_step = TGeomPoint.in(ss_step_wkt);
+        Temporal inst = TGeomPoint.fromText(inst_wkt);
+        Temporal seq_disc = TGeomPoint.fromText(seq_disc_wkt);
+        Temporal seq_linear = TGeomPoint.fromText(seq_linear_wkt);
+        Temporal seq_step = TGeomPoint.fromText(seq_step_wkt);
+        Temporal ss_linear = TGeomPoint.fromText(ss_linear_wkt);
+        Temporal ss_step = TGeomPoint.fromText(ss_step_wkt);
 
 
         /* Convert result to MF-JSON */
